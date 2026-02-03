@@ -1,0 +1,29 @@
+# .github/workflows/security.yml
+# Security scanning: Gitleaks, Trivy, Semgrep
+#
+# Template from: AI-CODING-SECURITY-GUIDE.md — CI/CD Security Scanning
+# Usage: Copy to .github/workflows/security.yml in your repo.
+
+name: Security Scan
+
+on: [push, pull_request]
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+
+      - name: Run Trivy
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          severity: 'CRITICAL,HIGH'
+
+      - name: Run Semgrep
+        uses: returntocorp/semgrep-action@v1
+        with:
+          config: p/security-audit

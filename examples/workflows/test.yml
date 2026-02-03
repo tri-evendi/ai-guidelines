@@ -1,0 +1,41 @@
+# .github/workflows/test.yml
+# Test pipeline: unit, integration, e2e
+#
+# Template from: AI-DEVELOPMENT-PLANNING-GUIDE.md — CI/CD Integration
+# Usage: Copy to .github/workflows/test.yml in your repo.
+#        Adjust package manager (pnpm/npm/yarn) and test commands as needed.
+
+name: Tests
+on: [push, pull_request]
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+      - run: pnpm install
+      - run: pnpm test:unit --coverage
+      - uses: codecov/codecov-action@v3
+
+  integration-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+      - run: pnpm install
+      - run: pnpm test:integration
+
+  e2e-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+      - run: pnpm install
+      - run: pnpm build
+      - run: pnpm test:e2e

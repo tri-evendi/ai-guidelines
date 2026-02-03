@@ -1,0 +1,18 @@
+# .pre-commit-config.yaml
+# Secret detection pre-commit hooks (Gitleaks + detect-secrets)
+#
+# Template from: AI-CODING-SECURITY-GUIDE.md — Pre-commit Hooks for Secret Detection
+# Usage: Copy to your project root as .pre-commit-config.yaml.
+#        Run: pip install pre-commit && pre-commit install
+
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.0
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.4.0
+    hooks:
+      - id: detect-secrets
+        args: ['--baseline', '.secrets.baseline']

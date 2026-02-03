@@ -1,0 +1,22 @@
+# .cursorrules
+
+<!-- Template from AI-CODING-AGENT-GUIDE.md — Project Configuration Files -->
+<!-- Copy this file to the root of your project and customize the placeholders -->
+
+You are working on a [type] project.
+
+## Stack
+- Framework: [e.g., Next.js 14 App Router]
+- Language: TypeScript (strict)
+- Styling: Tailwind CSS
+- Database: PostgreSQL with Prisma
+- Testing: Vitest + Testing Library
+
+## Patterns to Follow
+[Paste key patterns]
+
+## Do Not
+- Do not use `any` type
+- Do not modify configuration files without asking
+- Do not install new dependencies without approval
+- Do not skip error handling

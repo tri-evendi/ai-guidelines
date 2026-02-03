@@ -1,0 +1,56 @@
+# .github/workflows/ai-agent.yml
+# AI Agent Tasks: PR review + issue implementation
+#
+# Template from: AI-CODING-AGENT-GUIDE.md — AI Agent in CI Pipeline
+# Usage: Copy to .github/workflows/ai-agent.yml in your repo.
+#        Set ANTHROPIC_API_KEY in repository secrets.
+
+name: AI Agent Tasks
+
+on:
+  issues:
+    types: [labeled]
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  # AI reviews pull requests
+  ai-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: AI Code Review
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          # Use Claude Code in headless mode for PR review
+          claude --print "Review the changes in this PR.
+          Check for: bugs, security issues, performance,
+          pattern violations, missing tests.
+          Format as PR review comments." \
+          | gh pr review ${{ github.event.pull_request.number }} \
+            --body "$(cat)"
+
+  # AI implements simple issues
+  ai-implement:
+    if: |
+      github.event_name == 'issues' &&
+      contains(github.event.label.name, 'ai-ok')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: AI Implementation
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          ISSUE_BODY=$(gh issue view ${{ github.event.issue.number }} --json body -q .body)
+          claude --print "Implement the following issue:
+          $ISSUE_BODY
+
+          Follow the project's CLAUDE.md guidelines.
+          Create a feature branch and commit the changes."
