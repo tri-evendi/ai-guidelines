@@ -139,6 +139,7 @@ ai-vibes/
 │   ├── AI-CODING-SECURITY-GUIDE.md        ← Required reading for all
 │   └── AI-CODING-TEAM-GUIDE.md            ← For teams and leads
 └── examples/                              ← Copy-paste-ready templates
+    ├── planning/                          ← Requirements & feature plan templates
     ├── config/                            ← Project configuration (CLAUDE.md, .cursorrules, etc.)
     ├── context/                           ← AI context documents
     ├── hooks/                             ← Agent safety hooks and scripts

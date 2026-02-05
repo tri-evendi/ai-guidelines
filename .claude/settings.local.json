@@ -1,7 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "Bash(python3:*)"
+      "Bash(python3:*)",
+      "mcp__ide__executeCode",
+      "Bash(echo:*)"
     ]
   }
 }

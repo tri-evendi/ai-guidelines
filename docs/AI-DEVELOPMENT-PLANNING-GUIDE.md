@@ -71,6 +71,9 @@ Focus on Phase 7 (AI-Ready Documentation) to create context documents.
 
 For Quick Start:
 Use the Checklist at the end to validate your planning completeness.
+
+For Detailed Examples:
+See the examples/ directory for filled-out templates, workflows, and configuration files.
 ```
 
 ---
@@ -1091,202 +1094,19 @@ TaskFlow
 
 ### Components
 
-#### Button Variants
-| Variant | Background | Text | Border | Usage |
-|---------|------------|------|--------|-------|
-| Primary | primary | white | none | Main actions |
-| Secondary | white | gray-700 | gray-300 | Secondary actions |
-| Ghost | transparent | gray-600 | none | Tertiary actions |
-| Danger | error | white | none | Destructive actions |
+Document your component variants (buttons, inputs, cards, modals) at this level of detail for your own project. Include visual states, dimensions, spacing, and interaction behaviors. For each key page, document the layout (header, navigation, content areas, sidebars) and specify individual components with dimensions, spacing, and interaction behaviors.
 
-#### Input States
-| State | Border | Background | Label | Usage |
-|-------|--------|------------|-------|-------|
-| Default | gray-300 | white | gray-700 | Normal |
-| Focus | primary | white | primary | Active |
-| Error | error | error-50 | error | Validation failed |
-| Disabled | gray-200 | gray-50 | gray-400 | Not interactive |
-
-## Page Specifications
-
-### Task Board Page
-
-#### Layout
-```
-┌─────────────────────────────────────────────────────────┐
-│ Header: Logo | Board | List | [+ Add Task] | User Menu │
-├─────────────────────────────────────────────────────────┤
-│ Filters: [Search] [Assignee ▾] [Priority ▾] [Due ▾]    │
-├─────────────────────────────────────────────────────────┤
-│                                                         │
-│  ┌─────────┐  ┌─────────┐  ┌─────────┐                 │
-│  │ To Do   │  │ In Prog │  │ Done    │                 │
-│  │ (5)     │  │ (3)     │  │ (12)    │                 │
-│  ├─────────┤  ├─────────┤  ├─────────┤                 │
-│  │ Task 1  │  │ Task 6  │  │ Task 9  │                 │
-│  │ Task 2  │  │ Task 7  │  │ Task 10 │                 │
-│  │ Task 3  │  │ Task 8  │  │ ...     │                 │
-│  │ ...     │  │         │  │         │                 │
-│  └─────────┘  └─────────┘  └─────────┘                 │
-│                                                         │
-└─────────────────────────────────────────────────────────┘
-```
-
-#### Task Card Specification
-```
-┌─────────────────────────────────┐
-│ [Priority] Task Title           │  ← 14px, semibold, truncate
-│ Brief description text that...  │  ← 12px, gray-500, 2 lines max
-├─────────────────────────────────┤
-│ 👤 Avatar  📅 Due Date  💬 3   │  ← Icons + metadata
-└─────────────────────────────────┘
-
-Dimensions: 280px width, variable height
-Spacing: 12px padding, 8px gap between cards
-Interaction: Drag handle, click to open detail
-```
-
-### Task Modal Specification
-
-```
-┌───────────────────────────────────────────────────┐
-│ Create Task                                    ✕  │
-├───────────────────────────────────────────────────┤
-│                                                   │
-│  Title *                                          │
-│  ┌─────────────────────────────────────────────┐ │
-│  │ Enter task title                            │ │
-│  └─────────────────────────────────────────────┘ │
-│                                                   │
-│  Description                                      │
-│  ┌─────────────────────────────────────────────┐ │
-│  │                                             │ │
-│  │ (Markdown supported)                        │ │
-│  │                                             │ │
-│  └─────────────────────────────────────────────┘ │
-│                                                   │
-│  ┌──────────────┐  ┌──────────────┐             │
-│  │ Assignee   ▾│  │ Priority   ▾│             │
-│  └──────────────┘  └──────────────┘             │
-│                                                   │
-│  ┌──────────────────────────────────────┐       │
-│  │ Due Date                          📅 │       │
-│  └──────────────────────────────────────┘       │
-│                                                   │
-├───────────────────────────────────────────────────┤
-│                        [Cancel]  [Create Task]   │
-└───────────────────────────────────────────────────┘
-
-Dimensions: 500px width, auto height
-Overlay: Semi-transparent black backdrop
-Animation: Fade in + scale from 95%
-```
-
-## Responsive Behavior
-
-### Breakpoints
-| Breakpoint | Layout Changes |
-|------------|----------------|
-| < 768px | Single column board, bottom nav |
-| 768-1024px | 2 column board, side nav collapsed |
-| > 1024px | Full board, expanded side nav |
-
-### Mobile Adaptations
-| Component | Desktop | Mobile |
-|-----------|---------|--------|
-| Navigation | Top bar | Bottom tabs |
-| Board | 3 columns | Swipeable single column |
-| Task modal | Centered overlay | Full screen |
-| Filters | Inline | Bottom sheet |
+> **Tip:** See `examples/context/AI-CONTEXT-new-project.md` for a filled-out example with component specs, page layouts, and modal specifications.
 ```
 
 ### Step 3.3: Interaction Design
 
-```markdown
-# Interaction Specifications
-
-## Drag and Drop
-
-### Task Card Dragging
-| State | Visual Feedback |
-|-------|-----------------|
-| Idle | Normal card appearance |
-| Hover (draggable) | Subtle lift shadow, cursor: grab |
-| Dragging | Elevated shadow, 5% opacity reduction, cursor: grabbing |
-| Over valid drop | Column highlights with primary color border |
-| Over invalid drop | Column shows red border, cursor: not-allowed |
-| Dropped | Animation to new position (200ms ease-out) |
-
-### Implementation Notes
-```javascript
-// Drag behavior
-- Drag threshold: 5px movement before drag starts
-- Auto-scroll: When dragging near edge of scrollable container
-- Keyboard: Tab to card, Space to pick up, Arrows to move, Space to drop
-```
-
-## Form Interactions
-
-### Input Validation
-| Timing | Behavior |
-|--------|----------|
-| On blur | Validate field, show error if invalid |
-| On change (after error) | Re-validate, clear error when valid |
-| On submit | Validate all, focus first error |
-
-### Error Display
-```
-Field with error:
-┌─────────────────────────────────────────────┐
-│ [Invalid input text]                        │ ← Red border
-└─────────────────────────────────────────────┘
-⚠ Error message in red below field            │ ← 12px, error color
-```
-
-## Loading States
-
-### Button Loading
-```
-Normal:     [Create Task]
-Loading:    [⟳ Creating...]     ← Spinner + text, disabled
-Success:    [✓ Created]         ← Brief success state (1s)
-```
-
-### Page Loading
-| Scenario | Loading State |
-|----------|---------------|
-| Initial page load | Full page skeleton |
-| Data refresh | Subtle spinner in header |
-| Action pending | Button/element disabled with spinner |
-| Background save | No visible indicator (optimistic) |
-
-### Skeleton Screens
-```
-Task Card Skeleton:
-┌─────────────────────────────────┐
-│ ████████████████ ░░░░░░░░░░    │  ← Animated shimmer
-│ ░░░░░░░░░░░░░░░░░░░░░░░░░░░░   │
-├─────────────────────────────────┤
-│ ●░░  ░░░░░░  ░░                │
-└─────────────────────────────────┘
-```
-
-## Notifications
-
-### Toast Notifications
-| Type | Icon | Color | Duration | Position |
-|------|------|-------|----------|----------|
-| Success | ✓ | Green | 3s | Top right |
-| Error | ✕ | Red | Sticky | Top right |
-| Warning | ⚠ | Yellow | 5s | Top right |
-| Info | ℹ | Blue | 3s | Top right |
-
-### Behavior
-- Stack downward (max 3 visible)
-- Click to dismiss
-- Action button optional
-- Progress bar for auto-dismiss
-```
+For each interactive element, document:
+- **Visual states:** idle, hover, active, disabled, dragging, error
+- **Transitions:** animation durations and easing functions
+- **Form behavior:** validation timing, error display, loading states
+- **Notifications:** toast types, durations, positioning, and stacking
+- **Loading patterns:** skeleton screens, spinners, optimistic updates
 
 ---
 
@@ -1294,488 +1114,284 @@ Task Card Skeleton:
 
 ### Step 4.1: Technology Stack Selection
 
-**Template: Technology Decision Record (ADR)**
+**Template: Architecture Decision Record (ADR)**
 
 ```markdown
-# ADR-001: Frontend Framework Selection
-
-## Date
-2024-01-15
+# ADR-001: [Decision Title]
 
 ## Status
-Accepted
+[Proposed / Accepted / Deprecated / Superseded]
 
 ## Context
-We need to select a frontend framework for TaskFlow. Key considerations:
-- Team has 2 React developers, 1 Vue developer
-- Need good TypeScript support
-- Will use component library for speed
-- Must support modern features (Suspense, Server Components optional)
+[What is the issue or decision that needs to be made?]
 
 ## Decision
-We will use **React 18** with **TypeScript**.
+[What is the decision and why?]
 
 ## Options Considered
 
-### Option 1: React 18 + TypeScript
+### Option A: [Name]
 **Pros:**
-- Team expertise (2/3 developers)
-- Largest ecosystem
-- Excellent TypeScript support
-- Abundant AI training data (better AI assistance)
+- [Pro 1]
+- [Pro 2]
 
 **Cons:**
-- More boilerplate than alternatives
-- Need additional state management
+- [Con 1]
+- [Con 2]
 
-### Option 2: Vue 3 + TypeScript
+### Option B: [Name]
 **Pros:**
-- Good DX, less boilerplate
-- Built-in state management
-- Growing ecosystem
+- [Pro 1]
+- [Pro 2]
 
 **Cons:**
-- Less team experience
-- Smaller component library selection
-- Less AI training data
-
-### Option 3: SvelteKit
-**Pros:**
-- Best performance
-- Least boilerplate
-- Built-in features
-
-**Cons:**
-- No team experience
-- Smallest ecosystem
-- Least AI training data
-
-## Decision Rationale
-React selected due to team expertise and superior AI assistance (more training data means better code generation). The 2-developer expertise outweighs Vue developer's preference given project timeline.
+- [Con 1]
+- [Con 2]
 
 ## Consequences
-
 **Positive:**
-- Faster development start (no learning curve)
-- Better AI code generation
-- Wide library availability
+- [Consequence 1]
 
 **Negative:**
-- More setup for state management (Zustand)
-- Vue developer needs some ramp-up
+- [Consequence 1]
 
-**Mitigations:**
-- Document patterns clearly
-- Pair programming for onboarding
+**Risks:**
+- [Risk 1]
 ```
 
-**Tech Stack Summary Template**
+**Template: Tech Stack Summary**
 
 ```markdown
 # Technology Stack
 
 ## Frontend
-| Category | Technology | Version | Rationale |
-|----------|------------|---------|-----------|
-| Framework | React | 18.x | Team experience, AI compatibility |
-| Language | TypeScript | 5.x | Type safety, better AI assistance |
-| Styling | Tailwind CSS | 3.x | Rapid development, consistency |
-| State | Zustand | 4.x | Simplicity, small bundle |
-| Forms | React Hook Form | 7.x | Performance, validation |
-| Data Fetching | TanStack Query | 5.x | Caching, background refresh |
-| Routing | React Router | 6.x | Standard, well-documented |
-| Testing | Vitest + RTL | Latest | Fast, compatible |
-| E2E Testing | Playwright | Latest | Cross-browser, reliable |
+| Category | Choice | Version | Rationale |
+|----------|--------|---------|-----------|
+| Framework | [e.g., React] | [18.x] | [Why] |
+| Language | [e.g., TypeScript] | [5.x] | [Why] |
+| Styling | [e.g., Tailwind CSS] | [3.x] | [Why] |
+| State Management | [e.g., Zustand] | [4.x] | [Why] |
+| Forms | [e.g., React Hook Form] | [7.x] | [Why] |
+| HTTP Client | [e.g., Axios] | [1.x] | [Why] |
+| Testing | [e.g., Vitest] | [1.x] | [Why] |
 
 ## Backend
-| Category | Technology | Version | Rationale |
-|----------|------------|---------|-----------|
-| Runtime | Node.js | 20 LTS | Team experience, ecosystem |
-| Framework | Express.js | 4.x | Simplicity, flexibility |
-| Language | TypeScript | 5.x | Type safety, AI compatibility |
-| Database | PostgreSQL | 15.x | Reliability, features |
-| ORM | Prisma | 5.x | Type safety, migrations |
-| Validation | Zod | 3.x | TypeScript integration |
-| Auth | JWT + bcrypt | - | Stateless, secure |
-| Email | SendGrid | - | Reliability, templates |
-| Testing | Jest + Supertest | 29.x | Standard, well-supported |
+| Category | Choice | Version | Rationale |
+|----------|--------|---------|-----------|
+| Runtime | [e.g., Node.js] | [20.x] | [Why] |
+| Framework | [e.g., Express] | [4.x] | [Why] |
+| Language | [e.g., TypeScript] | [5.x] | [Why] |
+| ORM | [e.g., Prisma] | [5.x] | [Why] |
+| Validation | [e.g., Zod] | [3.x] | [Why] |
+| Auth | [e.g., JWT] | [-] | [Why] |
+| Testing | [e.g., Jest] | [29.x] | [Why] |
+
+## Database
+| Category | Choice | Version | Rationale |
+|----------|--------|---------|-----------|
+| Primary | [e.g., PostgreSQL] | [15.x] | [Why] |
+| Cache | [e.g., Redis] | [7.x] | [Why] |
+| Search | [e.g., PostgreSQL FTS] | [-] | [Why] |
 
 ## Infrastructure
-| Category | Technology | Rationale |
-|----------|------------|-----------|
-| Hosting | Railway / Render | Simple deployment, good free tier |
-| Database | Railway Postgres | Managed, easy setup |
-| File Storage | Cloudflare R2 | Cost-effective, S3-compatible |
-| CDN | Cloudflare | Performance, DDoS protection |
-| CI/CD | GitHub Actions | Integration, free for public |
-| Monitoring | Sentry | Error tracking, performance |
-| Analytics | Mixpanel | User behavior, funnels |
-
-## Development Tools
-| Category | Technology | Purpose |
-|----------|------------|---------|
-| IDE | VS Code | Team standard |
-| AI Assistant | Claude/GitHub Copilot | AI-assisted development |
-| Version Control | Git + GitHub | Standard |
-| Package Manager | pnpm | Speed, disk efficiency |
-| Linting | ESLint + Prettier | Code consistency |
-| Git Hooks | Husky + lint-staged | Quality gates |
+| Category | Choice | Rationale |
+|----------|--------|-----------|
+| Hosting | [e.g., Railway/AWS] | [Why] |
+| CDN | [e.g., CloudFlare] | [Why] |
+| Email | [e.g., SendGrid] | [Why] |
+| Monitoring | [e.g., Sentry] | [Why] |
+| CI/CD | [e.g., GitHub Actions] | [Why] |
 ```
 
 ### Step 4.2: Architecture Design
 
 ```markdown
-# System Architecture
+# Architecture Design
 
-## Architecture Overview
+## High-Level Architecture
 
-### High-Level Diagram
 ```
-                    ┌─────────────────┐
-                    │   CloudFlare    │
-                    │   (CDN + DNS)   │
-                    └────────┬────────┘
-                             │
-              ┌──────────────┴──────────────┐
-              │                             │
-    ┌─────────▼─────────┐     ┌────────────▼────────────┐
-    │   Static Assets   │     │      API Server         │
-    │   (React SPA)     │     │      (Express)          │
-    │   - Vercel        │     │      - Railway          │
-    └───────────────────┘     └────────────┬────────────┘
-                                           │
-                    ┌──────────────────────┼──────────────────────┐
-                    │                      │                      │
-          ┌─────────▼─────────┐  ┌────────▼────────┐  ┌─────────▼─────────┐
-          │    PostgreSQL     │  │     Redis       │  │    SendGrid       │
-          │    (Primary DB)   │  │    (Sessions,   │  │    (Email)        │
-          │    - Railway      │  │     Queues)     │  └───────────────────┘
-          └───────────────────┘  └─────────────────┘
-```
-
-### Component Details
-
-#### Frontend (React SPA)
-```
-Responsibilities:
-- User interface rendering
-- Client-side routing
-- Form validation (client-side)
-- State management
-- API communication
-
-Key Patterns:
-- Component composition
-- Custom hooks for logic reuse
-- TanStack Query for server state
-- Zustand for UI state
-- Error boundaries for resilience
+┌─────────────────────────────────────────────────────────────┐
+│                        Client Layer                          │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐   │
+│  │  React   │  │  React   │  │  React   │  │  React   │   │
+│  │  Pages   │  │Components│  │  Hooks   │  │  State   │   │
+│  └────┬─────┘  └────┬─────┘  └────┬─────┘  └────┬─────┘   │
+│       └──────────────┴─────────────┴──────────────┘         │
+│                          │ HTTP/REST                          │
+└──────────────────────────┼──────────────────────────────────┘
+                           │
+┌──────────────────────────┼──────────────────────────────────┐
+│                    API Layer (Express)                        │
+│  ┌──────────┐  ┌────────┴───┐  ┌──────────┐  ┌──────────┐ │
+│  │  Routes  │  │ Middleware  │  │ Services │  │Validators│ │
+│  └────┬─────┘  └────────────┘  └────┬─────┘  └──────────┘ │
+│       └───────────────────────────────┘                      │
+│                          │ Prisma ORM                         │
+└──────────────────────────┼──────────────────────────────────┘
+                           │
+┌──────────────────────────┼──────────────────────────────────┐
+│                    Data Layer                                 │
+│  ┌──────────┐  ┌────────┴───┐  ┌──────────┐               │
+│  │PostgreSQL│  │   Redis    │  │  S3/CDN  │               │
+│  │  (Data)  │  │  (Cache)   │  │ (Files)  │               │
+│  └──────────┘  └────────────┘  └──────────┘               │
+└─────────────────────────────────────────────────────────────┘
 ```
 
-#### Backend (Express API)
-```
-Responsibilities:
-- Authentication / Authorization
-- Business logic
-- Data validation (server-side)
-- Database operations
-- External service integration
-- Background jobs
+## Component Details
 
-Key Patterns:
-- Controller-Service-Repository layers
-- Middleware for cross-cutting concerns
-- Zod schemas for validation
-- Prisma for database access
-- Bull for job queues
+### Frontend Architecture
 ```
-
-#### Database (PostgreSQL)
-```
-Responsibilities:
-- Data persistence
-- Data integrity (constraints)
-- Efficient querying
-
-Key Patterns:
-- Normalized schema with strategic denormalization
-- Indexes for common query patterns
-- Soft deletes for audit
-- Timestamps on all tables
+src/
+├── components/
+│   ├── ui/              # Base components (Button, Input, Modal)
+│   └── features/        # Feature components (TaskCard, TeamList)
+├── pages/               # Route pages
+├── hooks/               # Custom hooks (useAuth, useTasks)
+├── services/            # API client functions
+├── stores/              # State management (Zustand stores)
+├── types/               # TypeScript type definitions
+├── utils/               # Utility functions
+└── styles/              # Global styles, theme
 ```
 
-## Data Flow Diagrams
-
-### Authentication Flow
+### Backend Architecture
 ```
-┌────────┐     ┌────────┐     ┌────────┐     ┌────────┐
-│ Client │     │  API   │     │   DB   │     │ Redis  │
-└───┬────┘     └───┬────┘     └───┬────┘     └───┬────┘
-    │              │              │              │
-    │ POST /login  │              │              │
-    │─────────────▶│              │              │
-    │              │ Find user    │              │
-    │              │─────────────▶│              │
-    │              │◀─────────────│              │
-    │              │              │              │
-    │              │ Verify password             │
-    │              │──────┐       │              │
-    │              │◀─────┘       │              │
-    │              │              │              │
-    │              │ Store session│              │
-    │              │─────────────────────────────▶
-    │              │◀─────────────────────────────
-    │              │              │              │
-    │◀─────────────│              │              │
-    │ JWT + Refresh│              │              │
+src/
+├── routes/              # Express route definitions
+├── controllers/         # Request handlers
+├── services/            # Business logic
+├── models/              # Prisma schema, types
+├── middleware/           # Auth, validation, error handling
+├── utils/               # Shared utilities
+├── jobs/                # Background jobs (emails, cleanup)
+└── config/              # Environment configuration
 ```
 
-### Task Creation Flow
+### Database Architecture
 ```
-┌────────┐     ┌────────┐     ┌────────┐     ┌────────┐     ┌─────────┐
-│ Client │     │  API   │     │   DB   │     │ Queue  │     │ SendGrid│
-└───┬────┘     └───┬────┘     └───┬────┘     └───┬────┘     └────┬────┘
-    │              │              │              │               │
-    │ POST /tasks  │              │              │               │
-    │─────────────▶│              │              │               │
-    │              │ Validate     │              │               │
-    │              │──────┐       │              │               │
-    │              │◀─────┘       │              │               │
-    │              │              │              │               │
-    │              │ Create task  │              │               │
-    │              │─────────────▶│              │               │
-    │              │◀─────────────│              │               │
-    │              │              │              │               │
-    │              │ Queue notification          │               │
-    │              │─────────────────────────────▶               │
-    │              │              │              │               │
-    │◀─────────────│              │              │               │
-    │ Task created │              │              │               │
-    │              │              │              │               │
-    │              │              │ Process job  │               │
-    │              │              │◀─────────────│               │
-    │              │              │              │ Send email    │
-    │              │              │              │──────────────▶│
+Primary Database (PostgreSQL)
+├── users                # User accounts
+├── teams                # Team entities
+├── team_members         # User-team relationships
+├── tasks                # Task entities
+├── comments             # Task comments
+├── invites              # Team invitations
+└── audit_log            # Activity tracking
+
+Cache (Redis)
+├── session:*            # User sessions
+├── team:*:members       # Team member cache
+└── rate:*               # Rate limiting
 ```
 
 ## Security Architecture
 
-### Defense Layers
+### Authentication Flow
 ```
-Layer 1: Network
-├── CloudFlare DDoS protection
-├── Rate limiting (100 req/min per IP)
-└── HTTPS only (HSTS)
-
-Layer 2: Application
-├── Input validation (Zod schemas)
-├── Output encoding (React default)
-├── CSRF tokens
-└── Security headers (Helmet.js)
-
-Layer 3: Authentication
-├── JWT with short expiry (15 min)
-├── Refresh tokens (HTTP-only cookie)
-├── Password hashing (bcrypt, cost 12)
-└── Session management (Redis)
-
-Layer 4: Authorization
-├── Role-based access control
-├── Resource ownership checks
-└── API scoping
-
-Layer 5: Data
-├── Encryption at rest
-├── Encryption in transit
-├── PII handling
-└── Audit logging
+Client                    Server                    Database
+  │                         │                         │
+  │  POST /auth/login       │                         │
+  │  {email, password}      │                         │
+  │────────────────────────▶│                         │
+  │                         │  Find user by email     │
+  │                         │────────────────────────▶│
+  │                         │  User record            │
+  │                         │◀────────────────────────│
+  │                         │                         │
+  │                         │  Verify password (bcrypt)│
+  │                         │  Generate JWT tokens    │
+  │                         │                         │
+  │  {accessToken}          │                         │
+  │  Set-Cookie: refreshToken│                        │
+  │◀────────────────────────│                         │
+  │                         │                         │
+  │  GET /api/tasks         │                         │
+  │  Authorization: Bearer  │                         │
+  │────────────────────────▶│                         │
+  │                         │  Verify JWT             │
+  │                         │  Check permissions      │
+  │                         │────────────────────────▶│
+  │                         │  Query results          │
+  │                         │◀────────────────────────│
+  │  {tasks}                │                         │
+  │◀────────────────────────│                         │
 ```
+
+## Data Flow Diagrams
+
+Document sequence diagrams for your critical flows (authentication, data creation, etc.) showing how requests travel through Client → API → Database → External Services.
 
 ## Scaling Strategy
 
-### Horizontal Scaling Points
-| Component | Scaling Method | Trigger |
-|-----------|----------------|---------|
-| API servers | Add instances | CPU > 70% |
-| Background workers | Add workers | Queue depth > 1000 |
-| Read replicas | Add replicas | Read latency > 100ms |
-
-### Caching Strategy
-| Cache | TTL | Invalidation |
-|-------|-----|--------------|
-| User sessions | 24h | On logout |
-| Team members list | 5min | On member change |
-| Task counts | 1min | On task change |
-| Static assets | 1 year | On deploy (hash) |
+| Component | Current | Growth Strategy | Trigger |
+|-----------|---------|-----------------|---------|
+| Web Server | 1 instance | Auto-scale to 4 | CPU > 70% |
+| Database | Single instance | Add read replicas | Connections > 80% |
+| Cache | Single Redis | Redis Cluster | Memory > 80% |
+| Files | Local storage | S3 + CDN | Storage > 10GB |
 ```
 
 ### Step 4.3: Database Design
 
 ```markdown
-# Database Schema
+# Database Design
 
 ## Entity Relationship Diagram
 
 ```
-┌─────────────┐       ┌─────────────┐       ┌─────────────┐
-│    teams    │       │    users    │       │    tasks    │
-├─────────────┤       ├─────────────┤       ├─────────────┤
-│ id (PK)     │◄──────│ team_id(FK) │   ┌──▶│ id (PK)     │
-│ name        │       │ id (PK)     │◄──┼───│ created_by  │
-│ created_at  │       │ email       │◄──┼───│ assigned_to │
-│ updated_at  │       │ password    │   │   │ team_id(FK) │──────┐
-└─────────────┘       │ name        │   │   │ title       │      │
-                      │ role        │   │   │ description │      │
-                      │ created_at  │   │   │ status      │      │
-                      │ updated_at  │   │   │ priority    │      │
-                      └─────────────┘   │   │ due_date    │      │
-                                        │   │ created_at  │      │
-┌─────────────┐                         │   │ updated_at  │      │
-│  comments   │                         │   └─────────────┘      │
-├─────────────┤                         │                        │
-│ id (PK)     │                         │                        │
-│ task_id(FK) │─────────────────────────┘                        │
-│ user_id(FK) │                                                  │
-│ content     │       ┌─────────────┐                            │
-│ created_at  │       │   invites   │                            │
-└─────────────┘       ├─────────────┤                            │
-                      │ id (PK)     │                            │
-                      │ team_id(FK) │◄───────────────────────────┘
-                      │ email       │
-                      │ role        │
-                      │ token       │
-                      │ expires_at  │
-                      │ created_at  │
-                      └─────────────┘
+┌──────────────┐       ┌──────────────┐       ┌──────────────┐
+│    users     │       │    teams     │       │    tasks     │
+├──────────────┤       ├──────────────┤       ├──────────────┤
+│ id (PK)      │       │ id (PK)      │       │ id (PK)      │
+│ email        │       │ name         │       │ title        │
+│ password_hash│       │ slug         │       │ description  │
+│ name         │       │ created_by   │──┐    │ status       │
+│ avatar_url   │       │ created_at   │  │    │ priority     │
+│ created_at   │       │ updated_at   │  │    │ due_date     │
+│ updated_at   │       └──────────────┘  │    │ team_id (FK) │
+│ deleted_at   │              │          │    │ assignee (FK)│
+└──────────────┘              │          │    │ created_by   │
+       │               ┌──────┴───────┐  │    │ created_at   │
+       │               │ team_members │  │    │ updated_at   │
+       │               ├──────────────┤  │    │ deleted_at   │
+       └───────────────│ user_id (FK) │  │    └──────────────┘
+                       │ team_id (FK) │  │           │
+                       │ role         │  │    ┌──────┴───────┐
+                       │ joined_at    │  │    │   comments   │
+                       └──────────────┘  │    ├──────────────┤
+                                         │    │ id (PK)      │
+                       ┌──────────────┐  │    │ task_id (FK) │
+                       │   invites    │  │    │ user_id (FK) │
+                       ├──────────────┤  │    │ content      │
+                       │ id (PK)      │  │    │ created_at   │
+                       │ team_id (FK) │  │    │ updated_at   │
+                       │ email        │  │    └──────────────┘
+                       │ role         │  │
+                       │ token        │  │
+                       │ invited_by   │──┘
+                       │ expires_at   │
+                       │ accepted_at  │
+                       └──────────────┘
 ```
 
 ## Table Definitions
 
-### teams
-```sql
-CREATE TABLE teams (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  name VARCHAR(100) NOT NULL,
-  slug VARCHAR(100) UNIQUE NOT NULL,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-  deleted_at TIMESTAMP WITH TIME ZONE -- soft delete
-);
+For each table, document:
+- Column definitions with types and constraints
+- Primary keys and foreign key relationships
+- Indexes for common query patterns
+- Soft delete strategy if applicable
 
-CREATE INDEX idx_teams_slug ON teams(slug) WHERE deleted_at IS NULL;
-```
+### Migration Strategy
 
-### users
-```sql
-CREATE TABLE users (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  team_id UUID REFERENCES teams(id),
-  email VARCHAR(255) UNIQUE NOT NULL,
-  password_hash VARCHAR(255) NOT NULL,
-  name VARCHAR(100) NOT NULL,
-  role VARCHAR(20) NOT NULL DEFAULT 'member'
-    CHECK (role IN ('owner', 'admin', 'member')),
-  email_verified_at TIMESTAMP WITH TIME ZONE,
-  last_login_at TIMESTAMP WITH TIME ZONE,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-  deleted_at TIMESTAMP WITH TIME ZONE
-);
-
-CREATE INDEX idx_users_email ON users(email) WHERE deleted_at IS NULL;
-CREATE INDEX idx_users_team ON users(team_id) WHERE deleted_at IS NULL;
-```
-
-### tasks
-```sql
-CREATE TABLE tasks (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  team_id UUID NOT NULL REFERENCES teams(id),
-  title VARCHAR(200) NOT NULL,
-  description TEXT,
-  status VARCHAR(20) NOT NULL DEFAULT 'todo'
-    CHECK (status IN ('todo', 'in_progress', 'done')),
-  priority VARCHAR(20) NOT NULL DEFAULT 'medium'
-    CHECK (priority IN ('low', 'medium', 'high', 'urgent')),
-  due_date DATE,
-  created_by UUID NOT NULL REFERENCES users(id),
-  assigned_to UUID REFERENCES users(id),
-  position INTEGER NOT NULL DEFAULT 0,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-  deleted_at TIMESTAMP WITH TIME ZONE
-);
-
--- For board view (tasks by team and status)
-CREATE INDEX idx_tasks_board ON tasks(team_id, status, position)
-  WHERE deleted_at IS NULL;
-
--- For my tasks view
-CREATE INDEX idx_tasks_assignee ON tasks(assigned_to, status)
-  WHERE deleted_at IS NULL;
-
--- For due date queries
-CREATE INDEX idx_tasks_due ON tasks(due_date)
-  WHERE deleted_at IS NULL AND due_date IS NOT NULL;
-```
-
-### comments
-```sql
-CREATE TABLE comments (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  task_id UUID NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
-  user_id UUID NOT NULL REFERENCES users(id),
-  content TEXT NOT NULL,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-  deleted_at TIMESTAMP WITH TIME ZONE
-);
-
-CREATE INDEX idx_comments_task ON comments(task_id, created_at)
-  WHERE deleted_at IS NULL;
-```
-
-### invites
-```sql
-CREATE TABLE invites (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  team_id UUID NOT NULL REFERENCES teams(id),
-  email VARCHAR(255) NOT NULL,
-  role VARCHAR(20) NOT NULL DEFAULT 'member',
-  token VARCHAR(64) UNIQUE NOT NULL,
-  invited_by UUID NOT NULL REFERENCES users(id),
-  expires_at TIMESTAMP WITH TIME ZONE NOT NULL,
-  accepted_at TIMESTAMP WITH TIME ZONE,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-);
-
-CREATE INDEX idx_invites_token ON invites(token)
-  WHERE accepted_at IS NULL;
-CREATE INDEX idx_invites_email ON invites(email, team_id);
-```
-
-## Migration Strategy
-
-### Principles
 1. All migrations must be reversible
 2. No data-destructive changes in production
 3. Large data migrations run in batches
 4. Test migrations against production-like data
 
-### Migration File Format
-```typescript
-// migrations/20240115_create_tasks_table.ts
-export async function up(db) {
-  await db.schema.createTable('tasks', (table) => {
-    table.uuid('id').primary().defaultTo(db.raw('gen_random_uuid()'));
-    // ... rest of schema
-  });
-}
-
-export async function down(db) {
-  await db.schema.dropTable('tasks');
-}
-```
+> See `examples/context/AI-CONTEXT-new-project.md` for complete SQL table definitions.
 ```
 
 ### Step 4.4: API Design
@@ -1786,13 +1402,14 @@ export async function down(db) {
 ## Overview
 
 ### Base URL
-- Development: `http://localhost:3001/api/v1`
-- Staging: `https://api.staging.taskflow.app/v1`
-- Production: `https://api.taskflow.app/v1`
+```
+Production: https://api.taskflow.app/v1
+Staging:    https://api-staging.taskflow.app/v1
+Local:      http://localhost:3001/v1
+```
 
 ### Versioning
-- URL-based versioning: `/v1/`, `/v2/`
-- Breaking changes require new version
+- URL-based: `/v1/`, `/v2/`
 - Old versions supported for 12 months
 
 ### Authentication
@@ -1847,11 +1464,9 @@ Accept: application/json
   "data": [ ... ],
   "pagination": {
     "page": 1,
-    "limit": 20,
+    "perPage": 20,
     "total": 150,
-    "totalPages": 8,
-    "hasNext": true,
-    "hasPrev": false
+    "totalPages": 8
   }
 }
 ```
@@ -1860,333 +1475,34 @@ Accept: application/json
 | Code | HTTP Status | Description |
 |------|-------------|-------------|
 | VALIDATION_ERROR | 400 | Invalid input data |
-| UNAUTHORIZED | 401 | Missing or invalid token |
-| FORBIDDEN | 403 | Insufficient permissions |
+| UNAUTHORIZED | 401 | Not authenticated |
+| FORBIDDEN | 403 | Not authorized |
 | NOT_FOUND | 404 | Resource not found |
 | CONFLICT | 409 | Resource conflict |
 | RATE_LIMITED | 429 | Too many requests |
 | INTERNAL_ERROR | 500 | Server error |
 
 ### Rate Limiting
-| Endpoint Type | Limit | Window |
-|---------------|-------|--------|
-| Authentication | 5 | 15 minutes |
-| API (authenticated) | 100 | 1 minute |
-| API (unauthenticated) | 20 | 1 minute |
-
-Headers returned:
-```
-X-RateLimit-Limit: 100
-X-RateLimit-Remaining: 95
-X-RateLimit-Reset: 1642012800
-```
-
----
+| Endpoint | Limit | Window |
+|----------|-------|--------|
+| Authentication | 5 requests | 15 minutes |
+| API (authenticated) | 100 requests | 1 minute |
+| File uploads | 10 requests | 1 minute |
 
 ## Endpoints
 
-### Authentication
+Document each endpoint following this template:
 
-#### POST /auth/register
-Create a new user account.
+### [METHOD] /path
+[Brief description]
 
-**Request:**
-```json
-{
-  "email": "user@example.com",
-  "password": "SecurePass123!",
-  "name": "John Doe"
-}
-```
+**Request:** JSON body with field types and validation rules
+**Response:** JSON response following the standard format above
+**Authorization:** Required roles/permissions
+**Side Effects:** Async operations triggered (emails, notifications)
+**Errors:** Specific error codes for this endpoint
 
-**Validation:**
-| Field | Rules |
-|-------|-------|
-| email | Required, valid email, max 255 |
-| password | Required, min 8, requires uppercase, lowercase, number |
-| name | Required, min 2, max 100 |
-
-**Response (201):**
-```json
-{
-  "success": true,
-  "data": {
-    "user": {
-      "id": "usr_abc123",
-      "email": "user@example.com",
-      "name": "John Doe",
-      "createdAt": "2024-01-15T10:30:00Z"
-    },
-    "accessToken": "eyJhbG...",
-    "expiresIn": 900
-  }
-}
-```
-
-**Errors:**
-| Code | Scenario |
-|------|----------|
-| VALIDATION_ERROR | Invalid input |
-| CONFLICT | Email already exists |
-
----
-
-#### POST /auth/login
-Authenticate and get tokens.
-
-**Request:**
-```json
-{
-  "email": "user@example.com",
-  "password": "SecurePass123!"
-}
-```
-
-**Response (200):**
-```json
-{
-  "success": true,
-  "data": {
-    "user": {
-      "id": "usr_abc123",
-      "email": "user@example.com",
-      "name": "John Doe",
-      "team": {
-        "id": "team_xyz",
-        "name": "Acme Team",
-        "role": "admin"
-      }
-    },
-    "accessToken": "eyJhbG...",
-    "expiresIn": 900
-  }
-}
-```
-
-**Cookies Set:**
-```
-Set-Cookie: refreshToken=xyz...; HttpOnly; Secure; SameSite=Strict; Path=/api/v1/auth; Max-Age=604800
-```
-
-**Errors:**
-| Code | Scenario |
-|------|----------|
-| UNAUTHORIZED | Invalid credentials |
-| FORBIDDEN | Account locked |
-
----
-
-#### POST /auth/refresh
-Get new access token using refresh token.
-
-**Request:** (No body, uses cookie)
-
-**Response (200):**
-```json
-{
-  "success": true,
-  "data": {
-    "accessToken": "eyJhbG...",
-    "expiresIn": 900
-  }
-}
-```
-
----
-
-#### POST /auth/logout
-Invalidate refresh token.
-
-**Response (200):**
-```json
-{
-  "success": true,
-  "data": {
-    "message": "Logged out successfully"
-  }
-}
-```
-
----
-
-### Tasks
-
-#### GET /tasks
-List tasks for current user's team.
-
-**Query Parameters:**
-| Param | Type | Default | Description |
-|-------|------|---------|-------------|
-| status | string | - | Filter: todo, in_progress, done |
-| priority | string | - | Filter: low, medium, high, urgent |
-| assignee | string | - | Filter by user ID |
-| search | string | - | Search in title/description |
-| page | number | 1 | Page number |
-| limit | number | 20 | Items per page (max 100) |
-| sort | string | -createdAt | Sort field with direction |
-
-**Response (200):**
-```json
-{
-  "success": true,
-  "data": [
-    {
-      "id": "task_abc123",
-      "title": "Implement login page",
-      "description": "Create the login page with...",
-      "status": "in_progress",
-      "priority": "high",
-      "dueDate": "2024-01-20",
-      "createdBy": {
-        "id": "usr_xyz",
-        "name": "John Doe"
-      },
-      "assignedTo": {
-        "id": "usr_abc",
-        "name": "Jane Smith"
-      },
-      "commentCount": 3,
-      "createdAt": "2024-01-15T10:30:00Z",
-      "updatedAt": "2024-01-16T14:20:00Z"
-    }
-  ],
-  "pagination": {
-    "page": 1,
-    "limit": 20,
-    "total": 45,
-    "totalPages": 3
-  }
-}
-```
-
----
-
-#### POST /tasks
-Create a new task.
-
-**Request:**
-```json
-{
-  "title": "Implement login page",
-  "description": "Create the login page following the design...",
-  "priority": "high",
-  "dueDate": "2024-01-20",
-  "assignedTo": "usr_abc123"
-}
-```
-
-**Validation:**
-| Field | Rules |
-|-------|-------|
-| title | Required, min 1, max 200 |
-| description | Optional, max 10000 |
-| priority | Optional, enum: low/medium/high/urgent, default: medium |
-| dueDate | Optional, must be today or future |
-| assignedTo | Optional, must be team member |
-
-**Response (201):**
-```json
-{
-  "success": true,
-  "data": {
-    "id": "task_abc123",
-    "title": "Implement login page",
-    "status": "todo",
-    "priority": "high",
-    "dueDate": "2024-01-20",
-    "assignedTo": {
-      "id": "usr_abc123",
-      "name": "Jane Smith"
-    },
-    "createdBy": {
-      "id": "usr_xyz",
-      "name": "John Doe"
-    },
-    "createdAt": "2024-01-15T10:30:00Z"
-  }
-}
-```
-
-**Side Effects:**
-- Email notification sent to assignee (async)
-
----
-
-#### GET /tasks/:id
-Get task details.
-
-**Response (200):**
-```json
-{
-  "success": true,
-  "data": {
-    "id": "task_abc123",
-    "title": "Implement login page",
-    "description": "Full markdown description...",
-    "status": "in_progress",
-    "priority": "high",
-    "dueDate": "2024-01-20",
-    "createdBy": {
-      "id": "usr_xyz",
-      "name": "John Doe",
-      "avatar": "https://..."
-    },
-    "assignedTo": {
-      "id": "usr_abc",
-      "name": "Jane Smith",
-      "avatar": "https://..."
-    },
-    "comments": [
-      {
-        "id": "com_123",
-        "content": "Started working on this",
-        "user": { "id": "usr_abc", "name": "Jane Smith" },
-        "createdAt": "2024-01-16T09:00:00Z"
-      }
-    ],
-    "createdAt": "2024-01-15T10:30:00Z",
-    "updatedAt": "2024-01-16T14:20:00Z"
-  }
-}
-```
-
----
-
-#### PATCH /tasks/:id
-Update a task.
-
-**Request:**
-```json
-{
-  "title": "Updated title",
-  "status": "done"
-}
-```
-
-**Authorization:** Creator, assignee, or admin
-
-**Response (200):** Updated task object
-
----
-
-#### DELETE /tasks/:id
-Delete a task (soft delete).
-
-**Authorization:** Creator or admin
-
-**Response (200):**
-```json
-{
-  "success": true,
-  "data": {
-    "message": "Task deleted successfully"
-  }
-}
-```
-
----
-
-[Continue for all endpoints: Teams, Users, Comments, Invites...]
+> See `examples/context/AI-CONTEXT-new-project.md` for a complete filled-out API specification with all endpoints documented.
 ```
 
 ---
@@ -2248,173 +1564,24 @@ describe('validateTaskTitle', () => {
 **Tools:** Supertest, React Testing Library
 **Coverage Target:** 60%
 
-```typescript
-// Example: Testing API endpoint
-describe('POST /api/tasks', () => {
-  it('creates task with valid data', async () => {
-    const response = await request(app)
-      .post('/api/tasks')
-      .set('Authorization', `Bearer ${validToken}`)
-      .send({
-        title: 'New task',
-        priority: 'high'
-      });
-
-    expect(response.status).toBe(201);
-    expect(response.body.data.title).toBe('New task');
-    expect(response.body.data.status).toBe('todo');
-  });
-
-  it('returns 401 without auth', async () => {
-    const response = await request(app)
-      .post('/api/tasks')
-      .send({ title: 'New task' });
-
-    expect(response.status).toBe(401);
-  });
-
-  it('returns 400 for invalid data', async () => {
-    const response = await request(app)
-      .post('/api/tasks')
-      .set('Authorization', `Bearer ${validToken}`)
-      .send({ title: '' });
-
-    expect(response.status).toBe(400);
-    expect(response.body.error.code).toBe('VALIDATION_ERROR');
-  });
-});
-```
-
 ### E2E Tests
 **Scope:** Critical user journeys
 **Tools:** Playwright
-**Coverage:** Top 5-10 user flows
-
-```typescript
-// Example: E2E test for task creation
-test('user can create and complete a task', async ({ page }) => {
-  // Login
-  await page.goto('/login');
-  await page.fill('[name="email"]', 'test@example.com');
-  await page.fill('[name="password"]', 'password123');
-  await page.click('button[type="submit"]');
-
-  // Wait for dashboard
-  await expect(page).toHaveURL('/dashboard');
-
-  // Create task
-  await page.click('text=Add Task');
-  await page.fill('[name="title"]', 'E2E Test Task');
-  await page.selectOption('[name="priority"]', 'high');
-  await page.click('text=Create Task');
-
-  // Verify task appears
-  await expect(page.locator('text=E2E Test Task')).toBeVisible();
-
-  // Move to done
-  const task = page.locator('[data-testid="task-card"]').filter({ hasText: 'E2E Test Task' });
-  const doneColumn = page.locator('[data-testid="column-done"]');
-  await task.dragTo(doneColumn);
-
-  // Verify moved
-  await expect(doneColumn.locator('text=E2E Test Task')).toBeVisible();
-});
-```
-
-## Test Data Management
-
-### Fixtures
-```typescript
-// fixtures/users.ts
-export const testUsers = {
-  admin: {
-    id: 'usr_admin',
-    email: 'admin@test.com',
-    name: 'Admin User',
-    role: 'admin'
-  },
-  member: {
-    id: 'usr_member',
-    email: 'member@test.com',
-    name: 'Member User',
-    role: 'member'
-  }
-};
-
-// fixtures/tasks.ts
-export const testTasks = {
-  todo: {
-    id: 'task_todo',
-    title: 'Todo Task',
-    status: 'todo',
-    priority: 'medium'
-  },
-  // ... more fixtures
-};
-```
-
-### Database Seeding
-```typescript
-// tests/setup.ts
-beforeEach(async () => {
-  await db.truncateAll();
-  await db.seed('test-data');
-});
-
-afterAll(async () => {
-  await db.close();
-});
-```
+**Coverage Target:** Critical paths
 
 ## Test Coverage Requirements
 
-| Area | Minimum | Target |
-|------|---------|--------|
-| Business logic | 90% | 95% |
-| API endpoints | 80% | 90% |
-| React components | 70% | 80% |
-| Utility functions | 90% | 95% |
-| Overall | 80% | 85% |
+| Area | Minimum | Target | Focus |
+|------|---------|--------|-------|
+| Business logic | 90% | 95% | All edge cases |
+| API endpoints | 80% | 90% | Success + error paths |
+| UI components | 70% | 80% | Rendering + interactions |
+| Utilities | 95% | 100% | All inputs |
+| Overall | 80% | 85% | Balanced |
 
 ## CI/CD Integration
 
-```yaml
-# .github/workflows/test.yml
-name: Tests
-on: [push, pull_request]
-
-jobs:
-  unit-tests:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-      - run: pnpm install
-      - run: pnpm test:unit --coverage
-      - uses: codecov/codecov-action@v3
-
-  integration-tests:
-    runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:15
-        env:
-          POSTGRES_PASSWORD: test
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-      - run: pnpm install
-      - run: pnpm test:integration
-
-  e2e-tests:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-      - run: pnpm install
-      - run: pnpm build
-      - run: pnpm test:e2e
-```
+Configure your CI pipeline to run tests automatically on push and pull request. See `examples/workflows/test.yml` for a complete GitHub Actions workflow configuration.
 ```
 
 ---
@@ -2422,22 +1589,15 @@ jobs:
 ## Phase 6: Deployment and Operations Planning
 
 ```markdown
-# Deployment and Operations Plan
+# Deployment and Operations
 
-## Environment Strategy
+## Environments
 
-### Environments
-| Environment | Purpose | URL | Data |
-|-------------|---------|-----|------|
-| Local | Development | localhost:3000 | Seed data |
-| Preview | PR review | pr-123.taskflow.app | Seed data |
-| Staging | Pre-production testing | staging.taskflow.app | Anonymized prod |
-| Production | Live users | taskflow.app | Real data |
-
-### Environment Parity
-- Same Docker images across all environments
-- Same database schema (version controlled)
-- Environment-specific config via env vars only
+| Environment | Purpose | URL | Deploy Method |
+|-------------|---------|-----|---------------|
+| Local | Development | localhost:3000 | Manual |
+| Staging | Testing | staging.taskflow.app | Auto on merge to main |
+| Production | Live users | taskflow.app | Manual trigger |
 
 ## CI/CD Pipeline
 
@@ -2504,105 +1664,68 @@ jobs:
 | CPU usage | < 60% | > 80% |
 | Memory usage | < 70% | > 85% |
 | Disk usage | < 70% | > 85% |
-| Database connections | < 80% | > 90% |
-
-#### Business Metrics
-| Metric | Description | Tracking |
-|--------|-------------|----------|
-| Daily active users | Unique users per day | Mixpanel |
-| Tasks created | Tasks created per day | Mixpanel |
-| Team signups | New teams per week | Mixpanel |
+| Database connections | < 80% pool | > 90% pool |
 
 ### Alerting Rules
-
-| Severity | Response Time | Examples |
-|----------|--------------|----------|
-| Critical | 15 minutes | Site down, data loss risk |
-| High | 1 hour | Feature broken, errors spiking |
-| Medium | 4 hours | Performance degraded |
-| Low | 24 hours | Non-critical warnings |
-
-### On-Call Schedule
-- Weekly rotation
-- Primary and secondary on-call
-- Escalation path documented
-- Runbooks for common issues
+| Severity | Response Time | Channel | Escalation |
+|----------|---------------|---------|------------|
+| Critical | 5 minutes | PagerDuty + Slack | CTO after 15 min |
+| High | 30 minutes | Slack #alerts | Lead after 1 hour |
+| Medium | 4 hours | Slack #monitoring | Next standup |
+| Low | Next business day | Email | Weekly review |
 
 ## Runbooks
 
 ### Runbook: High Error Rate
-```markdown
-## Symptoms
-- Error rate > 1% for 5+ minutes
-- Sentry alerts firing
-
-## Investigation Steps
+```
 1. Check Sentry for error details
-2. Check recent deployments
+2. Check recent deployments (rollback if within 1 hour)
 3. Check external service status
-4. Check database performance
-
-## Mitigation
-1. If deployment related: Rollback
-2. If external service: Enable fallback
-3. If database: Scale or optimize
-
-## Resolution
-1. Fix root cause
-2. Deploy fix (or keep rollback)
-3. Write postmortem if significant
+4. Check database connection pool
+5. If resolved: document root cause
+6. If not resolved: escalate to on-call
 ```
 
-### Runbook: Database Performance
-```markdown
-## Symptoms
-- Response times increasing
-- Database CPU high
-- Connection pool exhausted
-
-## Investigation Steps
-1. Check slow query log
-2. Check connection count
-3. Check active transactions
-4. Check recent schema changes
-
-## Mitigation
-1. Kill long-running queries
-2. Increase connection limit temporarily
-3. Scale database if needed
-
-## Resolution
-1. Optimize problematic queries
-2. Add missing indexes
-3. Review connection pool settings
+### Runbook: Database Connection Issues
+```
+1. Check connection pool usage: SELECT * FROM pg_stat_activity;
+2. Check for long-running queries
+3. Kill idle connections if pool exhausted
+4. Check if connection limit needs increasing
+5. Verify no connection leaks in application code
 ```
 
-## Rollback Plan
+### Runbook: High Memory Usage
+```
+1. Check application memory profile
+2. Identify memory-heavy processes
+3. Check for memory leaks (growing over time)
+4. Restart affected service if critical
+5. Scale up if consistent growth
+```
 
-### Automated Rollback Triggers
-- Error rate > 5% for 2 minutes
-- Health check failures
-- Response time > 5s for 5 minutes
+## Rollback Procedures
 
-### Manual Rollback Process
-```bash
-# 1. Identify last good version
-git log --oneline -10
-
-# 2. Deploy previous version
-./deploy.sh rollback v1.2.3
-
-# 3. Verify rollback
-./verify.sh production
-
-# 4. Notify team
-./notify.sh "Rolled back to v1.2.3 due to [reason]"
+### Application Rollback
+```
+1. Identify the issue (monitoring, user reports)
+2. Decision: Rollback vs. hotfix
+3. If rollback:
+   a. Switch blue-green deployment
+   b. Verify old version working
+   c. Communicate to team
+4. If hotfix:
+   a. Create hotfix branch
+   b. Fix, test, deploy with expedited review
 ```
 
 ### Database Rollback
-- Migrations must be reversible
-- Test rollback in staging first
-- Keep 24-hour backup readily available
+```
+1. Never rollback without data backup verification
+2. Run reverse migration
+3. Verify data integrity
+4. Test application with rolled-back schema
+```
 ```
 
 ---
@@ -2611,431 +1734,170 @@ git log --oneline -10
 
 ### Step 7.1: Project Context Document
 
-```markdown
-# AI-CONTEXT.md
+Your project should include an AI-CONTEXT.md file with these sections:
 
-## Project Overview
-TaskFlow is a collaborative task management application for small teams (5-20 people). It provides a simple way to create, assign, and track tasks without the complexity of enterprise tools.
+1. **Project Overview** — What the project does, quick facts
+2. **Technology Stack** — Frontend, backend, database, infrastructure
+3. **Project Structure** — Directory layout with explanations
+4. **Coding Conventions** — TypeScript/language rules, naming conventions, file organization
+5. **Key Patterns** — API response format, error handling, component structure, data fetching, validation (with code examples from your project)
+6. **Key Files Reference** — Entry points, config files, critical modules
+7. **Current Implementation Status** — What's done, in progress, planned
+8. **Common AI Prompts** — Template prompts for creating endpoints, components, tests
 
-Built with React 18 + TypeScript frontend, Express.js + TypeScript backend, and PostgreSQL database.
-
-## Quick Facts
-- **Type:** Full-stack web application
-- **Users:** Team managers and team members
-- **Scale:** Up to 50 concurrent users per team
-- **Data:** Tasks, teams, users, comments
-
-## Technology Stack
-
-### Frontend
-- React 18 with TypeScript (strict mode)
-- Tailwind CSS for styling
-- Zustand for state management
-- TanStack Query for server state
-- React Hook Form for forms
-- Vitest + React Testing Library for tests
-
-### Backend
-- Node.js 20 LTS
-- Express.js 4.x with TypeScript
-- Prisma ORM for database
-- Zod for validation
-- JWT for authentication
-- Jest for tests
-
-### Database
-- PostgreSQL 15
-- Key tables: users, teams, tasks, comments, invites
-
-## Project Structure
-```
-taskflow/
-├── frontend/
-│   ├── src/
-│   │   ├── components/       # Reusable UI components
-│   │   │   ├── ui/           # Base components (Button, Input, etc.)
-│   │   │   └── features/     # Feature-specific components
-│   │   ├── pages/            # Route pages
-│   │   ├── hooks/            # Custom React hooks
-│   │   ├── services/         # API client functions
-│   │   ├── stores/           # Zustand stores
-│   │   ├── types/            # TypeScript types
-│   │   ├── utils/            # Helper functions
-│   │   └── App.tsx
-│   ├── tests/
-│   └── package.json
-├── backend/
-│   ├── src/
-│   │   ├── routes/           # Express route definitions
-│   │   ├── controllers/      # Request handlers
-│   │   ├── services/         # Business logic
-│   │   ├── repositories/     # Database access
-│   │   ├── middleware/       # Express middleware
-│   │   ├── schemas/          # Zod validation schemas
-│   │   ├── types/            # TypeScript types
-│   │   ├── utils/            # Helper functions
-│   │   └── index.ts
-│   ├── prisma/
-│   │   └── schema.prisma
-│   ├── tests/
-│   └── package.json
-└── docs/
-```
-
-## Coding Conventions
-
-### TypeScript
-- Strict mode enabled
-- Explicit return types on functions
-- Interfaces for object shapes (not types)
-- No `any` - use `unknown` if needed
-
-### Naming
-| Item | Convention | Example |
-|------|------------|---------|
-| Files | kebab-case | `task-service.ts` |
-| Components | PascalCase | `TaskCard.tsx` |
-| Functions | camelCase | `createTask()` |
-| Constants | UPPER_SNAKE | `MAX_TITLE_LENGTH` |
-| Types/Interfaces | PascalCase | `TaskStatus` |
-| Database tables | snake_case | `task_comments` |
-| API endpoints | kebab-case | `/api/tasks/:id` |
-
-### File Organization
-- One component per file
-- Co-locate tests: `Component.tsx` + `Component.test.tsx`
-- Co-locate styles: `Component.tsx` + `Component.module.css`
-- Index files for public exports
-
-## Key Patterns
-
-### API Response Format
-```typescript
-// Always use this format
-interface ApiResponse<T> {
-  success: boolean;
-  data?: T;
-  error?: {
-    code: string;
-    message: string;
-    details?: Array<{ field: string; message: string }>;
-  };
-  meta?: {
-    requestId: string;
-  };
-}
-```
-
-### Error Handling (Backend)
-```typescript
-// Use AppError for expected errors
-import { AppError } from '@/utils/errors';
-
-// In services
-if (!task) {
-  throw new AppError('NOT_FOUND', 'Task not found', 404);
-}
-
-// In controllers
-export async function createTask(req: Request, res: Response, next: NextFunction) {
-  try {
-    const task = await taskService.create(req.body, req.user);
-    res.status(201).json({ success: true, data: task });
-  } catch (error) {
-    next(error); // Error middleware handles it
-  }
-}
-```
-
-### React Components
-```typescript
-// Always use this structure
-interface TaskCardProps {
-  task: Task;
-  onEdit?: (task: Task) => void;
-  className?: string;
-}
-
-export function TaskCard({ task, onEdit, className }: TaskCardProps) {
-  // Hooks first
-  const [isHovered, setIsHovered] = useState(false);
-
-  // Derived state
-  const isOverdue = task.dueDate && isPast(task.dueDate);
-
-  // Event handlers
-  const handleClick = () => {
-    onEdit?.(task);
-  };
-
-  // Render
-  return (
-    <div className={cn('task-card', className)} onClick={handleClick}>
-      {/* ... */}
-    </div>
-  );
-}
-```
-
-### Data Fetching (Frontend)
-```typescript
-// Use TanStack Query
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-
-// Queries
-export function useTasks(filters: TaskFilters) {
-  return useQuery({
-    queryKey: ['tasks', filters],
-    queryFn: () => taskService.list(filters),
-  });
-}
-
-// Mutations with optimistic updates
-export function useCreateTask() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: taskService.create,
-    onMutate: async (newTask) => {
-      // Optimistic update
-      await queryClient.cancelQueries({ queryKey: ['tasks'] });
-      const previous = queryClient.getQueryData(['tasks']);
-      queryClient.setQueryData(['tasks'], (old) => [...old, newTask]);
-      return { previous };
-    },
-    onError: (err, newTask, context) => {
-      // Rollback on error
-      queryClient.setQueryData(['tasks'], context.previous);
-    },
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ['tasks'] });
-    },
-  });
-}
-```
-
-### Validation (Backend)
-```typescript
-// schemas/task.schema.ts
-import { z } from 'zod';
-
-export const createTaskSchema = z.object({
-  title: z.string().min(1).max(200),
-  description: z.string().max(10000).optional(),
-  priority: z.enum(['low', 'medium', 'high', 'urgent']).default('medium'),
-  dueDate: z.string().datetime().optional(),
-  assignedTo: z.string().uuid().optional(),
-});
-
-export type CreateTaskInput = z.infer<typeof createTaskSchema>;
-
-// In route
-router.post('/tasks',
-  authMiddleware,
-  validate(createTaskSchema),
-  taskController.create
-);
-```
-
-## Key Files Reference
-
-### Backend
-- Entry point: `backend/src/index.ts`
-- Routes index: `backend/src/routes/index.ts`
-- Prisma schema: `backend/prisma/schema.prisma`
-- Auth middleware: `backend/src/middleware/auth.ts`
-- Error handler: `backend/src/middleware/error.ts`
-
-### Frontend
-- Entry point: `frontend/src/main.tsx`
-- App routes: `frontend/src/App.tsx`
-- API client: `frontend/src/services/api.ts`
-- Auth store: `frontend/src/stores/authStore.ts`
-- Type definitions: `frontend/src/types/index.ts`
-
-## Current Implementation Status
-
-### Completed
-- [x] User authentication (login, register, logout)
-- [x] Team creation and management
-- [x] User invitation system
-- [x] Basic UI components (Button, Input, Modal, etc.)
-
-### In Progress
-- [ ] Task CRUD operations
-- [ ] Task board view
-
-### Planned
-- [ ] Team dashboard
-- [ ] Email notifications
-- [ ] Task comments
-
-## Common AI Prompts for This Project
-
-### Creating an API Endpoint
-```
-Create an Express route handler for [METHOD] /api/[path].
-
-Follow these project conventions:
-- Use authMiddleware for protected routes
-- Validate input with Zod (schema in schemas/[name].schema.ts)
-- Use service layer for business logic
-- Return { success: true, data: ... } format
-- Handle errors with next(error)
-
-Reference: backend/src/routes/auth.routes.ts
-```
-
-### Creating a React Component
-```
-Create a React component called [Name].
-
-Props: [list props]
-
-Follow these project conventions:
-- TypeScript with explicit interface for props
-- Tailwind CSS for styling
-- Use cn() utility for conditional classes
-- Include loading and error states if data-fetching
-- Add data-testid for testing
-
-Reference: frontend/src/components/features/TaskCard.tsx
-```
-
-### Writing Tests
-```
-Write tests for [function/component].
-
-Follow these project conventions:
-- Use Vitest for backend, Vitest + RTL for frontend
-- Test file: [name].test.ts(x) next to source file
-- Include happy path, edge cases, and error cases
-- Use fixtures from tests/fixtures/
-
-Reference: backend/src/services/__tests__/task.service.test.ts
-```
-```
+> See `examples/context/AI-CONTEXT-new-project.md` for a complete filled-out example.
+> See `examples/context/AI-CONTEXT-existing-project.md` for adapting to existing projects.
 
 ### Step 7.2: Feature Implementation Guides
 
-Create one for each major feature:
-
 ```markdown
-# Feature Guide: Task Management
+# Feature Implementation Guide
 
 ## Overview
-CRUD operations for tasks including creation, viewing, editing, deleting, and status changes.
-
-## User Stories
-- US-001: Create task
-- US-002: View tasks
-- US-003: Edit task
-- US-004: Delete task
-- US-005: Change status (drag and drop)
+This guide provides the implementation order and AI prompts for building features.
 
 ## Implementation Order
 
-### Phase 1: Backend (Day 1-2)
-1. Create Prisma schema for Task model
-2. Create Zod validation schemas
-3. Implement TaskService with CRUD operations
-4. Create API routes
-5. Write integration tests
+### Sprint 1: Foundation
+1. Project setup and configuration
+2. Database schema and migrations
+3. Authentication system
+4. Base API structure
 
-### Phase 2: Frontend (Day 3-4)
-1. Create TaskCard component
-2. Create TaskModal (create/edit)
-3. Create TaskBoard with columns
-4. Implement drag and drop
-5. Connect to API with TanStack Query
-6. Write component tests
+### Sprint 2: Core Features
+1. Team management (CRUD)
+2. Task management (CRUD)
+3. Task board view
+4. Task assignment
 
-### Phase 3: Polish (Day 5)
-1. Add optimistic updates
-2. Add error handling UI
-3. Add loading skeletons
-4. E2E test for critical path
+### Sprint 3: Enhancement
+1. Dashboard with metrics
+2. Email notifications
+3. Task comments
+4. Search and filtering
 
-## Detailed Prompts
+### Implementation Prompts
 
-### Backend: Create Task Model
-```
-Add Task model to Prisma schema (backend/prisma/schema.prisma).
+For each task in your implementation plan, create targeted AI prompts that include:
+- The specific task description
+- Relevant existing code patterns to follow
+- Schema/type definitions needed
+- References to similar existing code in the project
 
-Fields:
-- id: UUID, auto-generated
-- teamId: UUID, required, FK to Team
-- title: String, max 200, required
-- description: String, optional (Text type)
-- status: Enum (TODO, IN_PROGRESS, DONE), default TODO
-- priority: Enum (LOW, MEDIUM, HIGH, URGENT), default MEDIUM
-- dueDate: DateTime, optional
-- position: Int, default 0 (for ordering)
-- createdBy: UUID, FK to User
-- assignedTo: UUID, optional, FK to User
-- createdAt, updatedAt: DateTime
-
-Add appropriate indexes for:
-- team + status (board view)
-- assignedTo + status (my tasks)
-- dueDate (upcoming)
-
-Reference existing models in schema for patterns.
+Keep prompts focused on one task at a time, and always include project context and pattern examples.
 ```
 
-### Backend: Create Task Service
-```
-Create TaskService in backend/src/services/task.service.ts.
+---
 
-Methods needed:
-1. create(data: CreateTaskInput, userId: string, teamId: string): Task
-2. findById(id: string, teamId: string): Task | null
-3. findAll(teamId: string, filters: TaskFilters): Task[]
-4. update(id: string, data: UpdateTaskInput, userId: string): Task
-5. delete(id: string, userId: string): void
-6. updatePosition(id: string, status: string, position: number): Task
+## Phase 8: Development Preparation
 
-Business rules:
-- Only team members can create tasks
-- Only creator, assignee, or admin can edit
-- Only creator or admin can delete
-- Validate assignee is team member
+### Step 8.1: Development Environment Setup
 
-Follow patterns from backend/src/services/auth.service.ts.
-Use TaskRepository for database access.
-```
+```markdown
+# Development Environment
 
-### Frontend: Create TaskCard
-```
-Create TaskCard component in frontend/src/components/features/TaskCard.tsx.
+## Prerequisites
+| Tool | Version | Purpose |
+|------|---------|---------|
+| Node.js | 20 LTS | Runtime |
+| pnpm | 8.x | Package manager |
+| PostgreSQL | 15.x | Database |
+| Redis | 7.x | Cache |
+| Docker | Latest | Containers |
 
-Props:
-- task: Task (see types/task.ts)
-- onClick?: () => void
-- isDragging?: boolean
-- className?: string
+## Initial Setup
+```bash
+# Clone and install
+git clone [repo-url]
+cd taskflow
+pnpm install
 
-Display:
-- Priority indicator (colored left border)
-- Title (truncate if long)
-- Description preview (2 lines max)
-- Assignee avatar
-- Due date (red if overdue)
-- Comment count
+# Environment setup
+cp .env.example .env
+# Edit .env with local values
 
-States:
-- Default
-- Hover (subtle shadow)
-- Dragging (elevated, slight opacity)
+# Database setup
+docker-compose up -d postgres redis
+pnpm db:migrate
+pnpm db:seed
 
-Make it draggable (we'll use @dnd-kit).
-Add data-testid="task-card" and data-task-id={task.id}.
-
-Follow patterns from existing components.
-Use Tailwind for styling.
+# Start development
+pnpm dev         # Starts frontend + backend
 ```
 
-[Continue with more prompts for each component...]
+## Environment Variables
+| Variable | Purpose | Example |
+|----------|---------|---------|
+| DATABASE_URL | PostgreSQL connection | postgresql://user:pass@localhost:5432/taskflow |
+| REDIS_URL | Redis connection | redis://localhost:6379 |
+| JWT_SECRET | Token signing | [random 64 char string] |
+| SENDGRID_KEY | Email service | SG.xxx |
+| FRONTEND_URL | CORS origin | http://localhost:3000 |
+
+## IDE Setup
+- Install ESLint extension
+- Install Prettier extension
+- Install Tailwind CSS IntelliSense
+- Install Prisma extension
+- Enable format on save
+- Enable TypeScript strict mode
+```
+
+### Step 8.2: Project Structure Setup
+
+```markdown
+# Initial Project Structure
+
+## Repository Setup
+```
+taskflow/
+├── .github/
+│   └── workflows/       # CI/CD pipelines
+├── frontend/
+│   ├── src/
+│   │   ├── components/  # React components
+│   │   ├── pages/       # Route pages
+│   │   ├── hooks/       # Custom hooks
+│   │   ├── services/    # API client
+│   │   ├── stores/      # State management
+│   │   ├── types/       # TypeScript types
+│   │   ├── utils/       # Utilities
+│   │   └── styles/      # Global styles
+│   ├── public/          # Static assets
+│   ├── package.json
+│   └── tsconfig.json
+├── backend/
+│   ├── src/
+│   │   ├── routes/      # API routes
+│   │   ├── controllers/ # Request handlers
+│   │   ├── services/    # Business logic
+│   │   ├── middleware/  # Express middleware
+│   │   ├── models/      # Data models
+│   │   ├── utils/       # Utilities
+│   │   ├── jobs/        # Background jobs
+│   │   └── config/      # Configuration
+│   ├── prisma/
+│   │   ├── schema.prisma
+│   │   └── migrations/
+│   ├── package.json
+│   └── tsconfig.json
+├── docs/                # Documentation
+├── docker-compose.yml
+├── .env.example
+├── AI-CONTEXT.md        # AI context document
+└── README.md
+```
+
+## Configuration Files
+
+### ESLint Configuration
+Use shared config across frontend and backend with TypeScript rules.
+
+### Prettier Configuration
+Standard formatting: single quotes, semicolons, trailing commas.
+
+### TypeScript Configuration
+Strict mode enabled with path aliases.
 ```
 
 ---
@@ -3043,80 +1905,44 @@ Use Tailwind for styling.
 ## Estimation and Budgeting
 
 ```markdown
-# Project Estimation
+# Estimation
 
 ## Estimation Approach
 
-### Story Point Scale
-| Points | Complexity | Typical Duration | Example |
-|--------|------------|------------------|---------|
-| 1 | Trivial | < 2 hours | Fix typo, add log |
-| 2 | Simple | 2-4 hours | Add validation, simple component |
-| 3 | Medium | 4-8 hours | New API endpoint, form component |
-| 5 | Complex | 1-2 days | Feature with multiple parts |
-| 8 | Very Complex | 2-3 days | Complex feature, integration |
-| 13 | Epic | 3-5 days | Major feature, should be split |
+### T-Shirt Sizing
+| Size | Story Points | Typical Duration | Example |
+|------|-------------|------------------|---------|
+| XS | 1 | 1-2 hours | Fix typo, update config |
+| S | 2-3 | 2-4 hours | Simple CRUD endpoint |
+| M | 5 | 1-2 days | Feature with tests |
+| L | 8 | 2-3 days | Complex feature |
+| XL | 13 | 3-5 days | Major feature, break down further |
 
-### Velocity Assumptions
-| Scenario | Points/Sprint | Notes |
-|----------|---------------|-------|
-| Solo developer | 15-20 | 2-week sprints |
-| Small team (3) | 30-40 | 2-week sprints |
-| With AI assistance | +20-30% | Based on task type |
+### AI Development Adjustment
+| Task Type | Traditional | With AI | Savings |
+|-----------|------------|---------|---------|
+| Boilerplate code | 2 hours | 15 min | 87% |
+| CRUD operations | 4 hours | 1 hour | 75% |
+| Unit tests | 2 hours | 30 min | 75% |
+| Complex logic | 8 hours | 6 hours | 25% |
+| UI components | 4 hours | 1 hour | 75% |
+| Bug investigation | 2 hours | 1 hour | 50% |
+| Code review | 1 hour | 30 min | 50% |
 
-## Project Estimate
+### Feature Estimation Template
+| Feature | Tasks | Base Est. | AI Adj. | Buffer | Final |
+|---------|-------|-----------|---------|--------|-------|
+| [Feature 1] | [#] | [hours] | [-X%] | [+20%] | [hours] |
+| [Feature 2] | [#] | [hours] | [-X%] | [+20%] | [hours] |
 
-### Feature Breakdown
-| Feature | Stories | Total Points | Estimated Days |
-|---------|---------|--------------|----------------|
-| Authentication | 4 | 13 | 3 |
-| Team Management | 5 | 16 | 4 |
-| Task CRUD | 6 | 21 | 5 |
-| Task Board | 4 | 18 | 4 |
-| Dashboard | 3 | 13 | 3 |
-| Notifications | 3 | 10 | 2 |
-| **Total** | **25** | **91** | **21** |
-
-### Buffer and Risk
-| Factor | Adjustment |
-|--------|------------|
-| Unknowns/complexity | +20% |
-| Testing/QA | +15% |
-| Deployment/DevOps | +10% |
-| Documentation | +5% |
-| **Total Buffer** | **+50%** |
-
-### Final Estimate
-- **Base:** 21 days
-- **With buffer:** 32 days (~6.5 weeks)
-- **Recommended timeline:** 8 weeks
-
-## Budget Estimate
-
-### Development Costs
-| Item | Quantity | Rate | Total |
-|------|----------|------|-------|
-| Developer time | 320 hours | $X/hr | $X |
-| Design (if external) | 40 hours | $X/hr | $X |
-| QA (if external) | 20 hours | $X/hr | $X |
-
-### Infrastructure Costs (Monthly)
-| Service | Tier | Monthly Cost |
-|---------|------|--------------|
-| Hosting (Railway) | Pro | $20 |
-| Database (Railway) | Pro | $20 |
-| Email (SendGrid) | Free | $0 |
-| Monitoring (Sentry) | Team | $26 |
-| **Total Monthly** | | **$66** |
-
-### Third-Party Services
-| Service | Purpose | Cost |
-|---------|---------|------|
-| Domain | taskflow.app | $12/year |
-| SSL | Included | $0 |
-
-## ROI Considerations
-[Business case and expected return]
+## Budget Template
+| Category | Monthly | 6 Months | Annual |
+|----------|---------|----------|--------|
+| Infrastructure | $100 | $600 | $1,200 |
+| Third-party APIs | $50 | $300 | $600 |
+| AI tools | $40 | $240 | $480 |
+| Domain/SSL | $2 | $12 | $24 |
+| **Total** | **$192** | **$1,152** | **$2,304** |
 ```
 
 ---
@@ -3128,51 +1954,37 @@ Use Tailwind for styling.
 
 ## Risk Matrix
 
-### High Impact, High Probability
-| Risk | Impact | Probability | Mitigation |
-|------|--------|-------------|------------|
-| Scope creep | Delays, budget overrun | High | Strict change control, MVP focus |
-| Key person unavailable | Delays | Medium | Documentation, knowledge sharing |
+| Risk | Likelihood | Impact | Score | Mitigation |
+|------|-----------|--------|-------|------------|
+| Key developer leaves | Medium | High | High | Documentation, pair programming |
+| Third-party API changes | Medium | Medium | Medium | Abstract integrations, version pins |
+| Scope creep | High | Medium | High | Strict scope definition, change process |
+| Security breach | Low | Critical | High | Security audit, OWASP compliance |
+| Performance issues | Medium | Medium | Medium | Load testing, monitoring |
+| AI generates bad code | Medium | Low | Medium | Code review process, testing |
 
-### High Impact, Low Probability
-| Risk | Impact | Probability | Mitigation |
-|------|--------|-------------|------------|
-| Security breach | Reputation, legal | Low | Security review, penetration testing |
-| Data loss | User trust, legal | Low | Backups, DR testing |
-
-### Low Impact, High Probability
-| Risk | Impact | Probability | Mitigation |
-|------|--------|-------------|------------|
-| Third-party API changes | Rework needed | Medium | Abstraction layer, monitoring |
-| Browser compatibility issues | User complaints | Medium | Testing matrix, progressive enhancement |
+## Mitigation Strategies
 
 ### Technical Risks
-| Risk | Impact | Mitigation |
-|------|--------|------------|
-| Performance issues at scale | User experience | Load testing early, monitoring |
-| Database bottlenecks | Slow queries | Indexing strategy, query optimization |
-| AI-generated code quality | Bugs, security | Code review requirements, testing |
+| Risk | Strategy | Owner | Status |
+|------|----------|-------|--------|
+| Database scaling | Design for read replicas from day 1 | Lead Dev | Planned |
+| API versioning | Version in URL from start | Lead Dev | Planned |
+| Browser compatibility | Automated cross-browser testing | QA | Planned |
+
+### Process Risks
+| Risk | Strategy | Owner | Status |
+|------|----------|-------|--------|
+| Communication gaps | Daily standup, async updates | PM | Active |
+| Estimation accuracy | Track actuals, adjust | Team | Active |
+| AI dependency | Team can code without AI | Lead Dev | Active |
 
 ## Contingency Plans
-
-### If Timeline Slips
-1. Reduce scope to core features
-2. Defer non-essential features to v1.1
-3. Increase team size (if budget allows)
-4. Extend deadline (if possible)
-
-### If Budget Runs Out
-1. Launch with reduced feature set
-2. Use free tier services longer
-3. Seek additional funding
-4. Reduce quality bar (last resort)
-
-### If Key Technology Fails
-| Technology | Backup Plan |
-|------------|-------------|
-| Railway hosting | Switch to Render or Fly.io |
-| SendGrid email | Switch to Postmark or SES |
-| PostgreSQL | Schema compatible with alternatives |
+| Scenario | Trigger | Plan | Owner |
+|----------|---------|------|-------|
+| Major bug in production | Critical bug found | Rollback, hotfix process | On-call |
+| Missed sprint goal | < 80% completion | Scope reduction, extra sprint | PM |
+| Team member unavailable | Unplanned absence | Redistribute, prioritize | PM |
 ```
 
 ---
@@ -3183,30 +1995,35 @@ Use Tailwind for styling.
 # Sprint Planning
 
 ## Sprint Structure
-- Duration: 2 weeks
-- Planning: Monday morning (2 hours)
-- Daily standup: 15 minutes
-- Review: Friday afternoon (1 hour)
-- Retro: Friday afternoon (30 minutes)
+
+### Sprint Duration: 2 Weeks
+
+| Day | Activity |
+|-----|----------|
+| Day 1 | Sprint planning, task breakdown |
+| Day 2-4 | Development (Sprint focus 1) |
+| Day 5-6 | Development (Sprint focus 2) |
+| Day 7-8 | Development + integration |
+| Day 9 | Testing, bug fixes |
+| Day 10 | Demo, retrospective, planning |
 
 ## Sprint 1: Foundation
 
 ### Goals
 - Project setup complete
 - Authentication working
-- Basic UI framework
+- Basic API structure established
 
 ### Stories
 | ID | Story | Points | Assignee |
 |----|-------|--------|----------|
-| US-010 | User registration | 5 | Dev 1 |
+| US-010 | User registration | 3 | Dev 1 |
 | US-011 | User login | 3 | Dev 1 |
-| US-012 | Logout and sessions | 2 | Dev 1 |
-| TECH-001 | Project scaffolding | 3 | Dev 2 |
-| TECH-002 | CI/CD setup | 3 | Dev 2 |
-| TECH-003 | Design system setup | 5 | Dev 2 |
+| US-012 | JWT token management | 5 | Dev 1 |
+| US-013 | Project setup (frontend) | 3 | Dev 2 |
+| US-014 | Project setup (backend) | 3 | Dev 2 |
 
-**Total: 21 points**
+**Total: 17 points**
 
 ### Definition of Done (Sprint)
 - [ ] All stories meet individual DoD
@@ -3296,168 +2113,148 @@ Use Tailwind for styling.
 | Action | Owner | Due |
 |--------|-------|-----|
 | [Action 1] | [Name] | [Date] |
+| [Action 2] | [Name] | [Date] |
 
-### AI-Specific Learnings
-- **Effective prompts:** [List]
-- **Patterns to avoid:** [List]
-- **New prompt templates:** [List]
+### AI Development Retrospective
+- **Most effective prompts:** [Examples]
+- **Time saved by AI:** [Estimate]
+- **Areas where AI struggled:** [Examples]
+- **Prompt library updates needed:** [List]
+```
+
+```markdown
+# Template: Change Request
+
+## Change: [Title]
+## Date: [Date]
+## Requester: [Name]
+
+### Description
+[What change is being requested]
+
+### Justification
+[Why is this change needed]
+
+### Impact Assessment
+| Area | Impact | Risk |
+|------|--------|------|
+| Timeline | [Impact] | [Risk level] |
+| Budget | [Impact] | [Risk level] |
+| Scope | [Impact] | [Risk level] |
+| Technical | [Impact] | [Risk level] |
+
+### Decision
+- [ ] Approved
+- [ ] Rejected
+- [ ] Deferred
+
+### Notes
+[Any conditions or modifications]
 ```
 
 ---
 
 ## Working with Existing Projects
 
-This section covers how to plan and add new features/requirements to existing codebases using AI-assisted development.
-
-### The Existing Project Challenge
-
-```
-New Projects vs Existing Projects:
-┌──────────────────────────────────────────────────────────────────┐
-│  New Project                    │  Existing Project               │
-│─────────────────────────────────│─────────────────────────────────│
-│  • Clean slate                  │  • Existing patterns/tech debt  │
-│  • Choose any patterns          │  • Must follow existing patterns│
-│  • No regression risk           │  • High regression risk         │
-│  • Full control over stack      │  • Work within constraints      │
-│  • Simple context for AI        │  • Complex context for AI       │
-│  • Start fresh documentation    │  • Update/create documentation  │
-└──────────────────────────────────────────────────────────────────┘
-```
+This section covers how to prepare an existing project for AI-assisted development and how to safely plan new features.
 
 ### Step 1: Codebase Assessment
 
-Before adding features, understand what you're working with.
+#### Project Health Check
 
-#### Current State Analysis
+Before adding AI to your workflow, assess the current state:
 
 ```markdown
-## Codebase Assessment Checklist
-
-### Architecture Overview
-- [ ] What is the overall architecture? (Monolith, microservices, serverless)
-- [ ] What frameworks/libraries are used?
-- [ ] What are the main modules/components?
-- [ ] How is code organized? (by feature, by layer, hybrid)
-- [ ] Where is the entry point?
+## Codebase Health Assessment
 
 ### Code Quality
-- [ ] Is there existing documentation?
-- [ ] Are there coding standards/style guides?
-- [ ] What's the test coverage? (run coverage report)
-- [ ] Is there technical debt? Where?
-- [ ] Are dependencies up to date?
+- [ ] Consistent coding style: [Yes/No - details]
+- [ ] TypeScript/type safety: [Full/Partial/None]
+- [ ] Linting configured: [Yes/No - tool]
+- [ ] Formatting configured: [Yes/No - tool]
 
-### Existing Patterns
-- [ ] How is state management handled?
-- [ ] How are API calls structured?
-- [ ] How is error handling done?
-- [ ] How is authentication/authorization implemented?
-- [ ] What UI component patterns exist?
+### Testing
+- [ ] Unit tests exist: [Yes/No - coverage %]
+- [ ] Integration tests exist: [Yes/No]
+- [ ] E2E tests exist: [Yes/No]
+- [ ] CI pipeline runs tests: [Yes/No]
 
-### Infrastructure
-- [ ] How is the project built/bundled?
-- [ ] What's the deployment process?
-- [ ] What environments exist? (dev, staging, prod)
-- [ ] What monitoring/logging exists?
+### Documentation
+- [ ] README is current: [Yes/No]
+- [ ] API documentation exists: [Yes/No]
+- [ ] Architecture documented: [Yes/No]
+- [ ] Key decisions recorded: [Yes/No]
+
+### Dependencies
+- [ ] Dependencies up to date: [Yes/No - how old]
+- [ ] Known vulnerabilities: [Count]
+- [ ] License compliance: [Checked/Not checked]
+
+### Technical Debt
+- [ ] Known tech debt items: [List]
+- [ ] Critical debt: [Items that must be fixed first]
+- [ ] Estimated debt cost: [Time to fix]
 ```
 
-#### Code Audit Template
+#### Architecture Understanding
 
 ```markdown
-## Codebase Audit Report
+## Current Architecture Map
 
-**Project:** [Name]
-**Date:** [Date]
-**Auditor:** [Name]
+### System Overview
+[Diagram showing current architecture]
 
-### Quick Stats
-- **Lines of code:** [Count]
-- **Number of files:** [Count]
-- **Primary language:** [Language]
-- **Framework version:** [Version]
-- **Last major update:** [Date]
-- **Test coverage:** [Percentage]
+### Technology Stack
+| Layer | Technology | Version | Status |
+|-------|-----------|---------|--------|
+| Frontend | [Technology] | [Version] | [Current/Outdated] |
+| Backend | [Technology] | [Version] | [Current/Outdated] |
+| Database | [Technology] | [Version] | [Current/Outdated] |
+| Hosting | [Platform] | - | [Active] |
 
-### Architecture Summary
-[2-3 paragraph description of how the system is structured]
+### Key Architectural Patterns
+- **Routing:** [Pattern used]
+- **State management:** [Approach]
+- **Data fetching:** [Pattern]
+- **Error handling:** [Approach]
+- **Authentication:** [Method]
 
-### Key Dependencies
-| Dependency | Version | Current Latest | Notes |
-|------------|---------|----------------|-------|
-| React | 18.2.0 | 18.2.0 | Current |
-| Express | 4.18.0 | 4.19.2 | Minor update available |
-| [etc] | | | |
-
-### Code Patterns Identified
-1. **API Calls:** [Describe pattern - e.g., "Custom hooks with fetch"]
-2. **State Management:** [Describe - e.g., "React Context + useReducer"]
-3. **Error Handling:** [Describe - e.g., "Try-catch with ErrorBoundary"]
-4. **Component Structure:** [Describe - e.g., "Container/Presenter pattern"]
-
-### Technical Debt Inventory
-| Location | Issue | Severity | Effort to Fix |
-|----------|-------|----------|---------------|
-| /src/auth | Deprecated auth library | High | 3-5 days |
-| /src/utils | No types | Medium | 1-2 days |
-| [etc] | | | |
-
-### Recommended Improvements
-- [Priority 1]: [Description]
-- [Priority 2]: [Description]
-
-### AI-Readiness Score
-- Documentation: [1-5] /5
-- Code consistency: [1-5] /5
-- Test coverage: [1-5] /5
-- Pattern clarity: [1-5] /5
-- **Overall:** [Average] /5
+### Critical Paths
+| Path | Importance | Complexity | Risk of Change |
+|------|-----------|------------|----------------|
+| Authentication flow | Critical | High | High |
+| Payment processing | Critical | High | Very High |
+| User registration | High | Medium | Medium |
+| Dashboard rendering | Medium | Medium | Low |
 ```
 
-### Step 2: Creating AI Context for Existing Projects
-
-Generate documentation that helps AI understand your existing codebase.
-
-#### Reverse-Engineering Documentation
+### Step 2: Create AI Context for Existing Code
 
 ```markdown
-## AI-CONTEXT.md for Existing Project
+## AI Context Document for Existing Project
 
 ### Project Overview
-[Brief description of what the project does]
+**Name:** [Project name]
+**Description:** [What it does]
+**Age:** [How old]
+**Team size:** [Current team]
+**Users:** [Active user count]
 
 ### Architecture
-```
-[ASCII diagram of current architecture]
-```
+[Brief architecture description]
 
-### Directory Structure
-```
-/src
-├── components/      # [What's here and how organized]
-├── pages/           # [Routing approach]
-├── hooks/           # [Custom hooks pattern]
-├── services/        # [API layer]
-├── utils/           # [Helpers]
-├── types/           # [TypeScript types]
-└── [other dirs]     # [Explanation]
-```
+### Code Patterns
+Document the ACTUAL patterns used in the project, even if they aren't ideal.
 
-### Existing Patterns - MUST FOLLOW
-
-#### API Calls
+#### API Pattern
 ```typescript
-// Current pattern - ALL new API calls must follow this
-export const fetchUser = async (id: string) => {
-  const response = await apiClient.get(`/users/${id}`);
-  if (!response.ok) throw new ApiError(response);
-  return response.data;
-};
+// This is how we CURRENTLY handle API routes:
+[Paste an actual example from your codebase]
 ```
 
-#### Components
+#### Component Pattern
 ```typescript
-// Current pattern - ALL new components must follow this
+// This is how we CURRENTLY structure components:
 interface Props {
   // Always define interface for props
 }
@@ -3566,667 +2363,82 @@ New Feature
             └── Affects: All authenticated pages
 ```
 
-#### Risk Assessment
-| Risk | Probability | Impact | Mitigation |
-|------|-------------|--------|------------|
-| Breaks existing auth flow | Medium | High | Extensive testing |
-| Performance degradation | Low | Medium | Load testing |
-| [etc] | | | |
+#### Upstream Dependencies
+```
+New Feature
+    │
+    ├── Needs: Auth system (stable)
+    ├── Needs: User API (stable)
+    └── Needs: Database schema (needs migration)
+```
 
-### Integration Points
-- API: [Which endpoints are affected]
-- UI: [Which pages/components are affected]
-- Data: [Which tables/stores are affected]
-- External: [Which third-party services are affected]
+### Risk Assessment
+| Risk | Likelihood | Impact | Mitigation |
+|------|-----------|--------|------------|
+| Breaks existing auth | Low | Critical | Feature flag, thorough testing |
+| Dashboard layout shift | Medium | Medium | Visual regression tests |
+| Performance regression | Low | Medium | Performance benchmarks |
 
 ### Testing Requirements
-- [ ] Unit tests for new code
-- [ ] Integration tests for modified code
-- [ ] Regression tests for affected areas
-- [ ] Manual testing checklist
-- [ ] Performance testing needed: [Yes/No]
+| Area | Current Coverage | Additional Tests Needed |
+|------|-----------------|------------------------|
+| Auth hook | 85% | Test new role permissions |
+| Dashboard | 60% | Test with new component added |
+| New API endpoint | 0% | Full test suite needed |
 ```
 
-#### Incremental Implementation Plan
-
-```markdown
-## Incremental Implementation Plan
-
-**Feature:** [Name]
-**Total Phases:** [Number]
-
-### Phase 1: Foundation (Non-Breaking)
-**Goal:** Add infrastructure without changing existing behavior
-
-**Changes:**
-- Add new database tables/columns (nullable)
-- Add new API endpoints (not connected to UI)
-- Add new components (not rendered)
-- Add feature flags (disabled by default)
-
-**Verification:**
-- [ ] All existing tests pass
-- [ ] No UI changes visible
-- [ ] Can deploy safely
-
-### Phase 2: Backend Integration
-**Goal:** Connect new backend to existing systems
-
-**Changes:**
-- Implement new business logic
-- Connect to existing services
-- Add/update API responses
-
-**Verification:**
-- [ ] New endpoints return expected data
-- [ ] Existing endpoints unchanged
-- [ ] Integration tests pass
-
-### Phase 3: Frontend Integration
-**Goal:** Connect UI to new functionality
-
-**Changes:**
-- Enable feature flag
-- Add UI components
-- Connect to new endpoints
-
-**Verification:**
-- [ ] Feature works as expected
-- [ ] Existing UI unaffected
-- [ ] Cross-browser testing
-
-### Phase 4: Cleanup and Polish
-**Goal:** Remove temporary code, optimize
-
-**Changes:**
-- Remove feature flags
-- Clean up any shims/compatibility code
-- Optimize performance
-- Complete documentation
-
-**Verification:**
-- [ ] All tests pass
-- [ ] Documentation updated
-- [ ] Performance acceptable
-```
-
-### Step 4: Requirements Documentation for Existing Projects
-
-#### Context-Aware User Stories
-
-```markdown
-## User Story: [Feature Name]
-
-### Context
-**Existing Behavior:** [What currently happens]
-**Why Change:** [Business reason for the change]
-**Affected Users:** [Who will be impacted]
-
-### Story
-As a [user type],
-I want [new capability],
-So that [benefit].
-
-### Current vs New Behavior
-| Scenario | Current | New |
-|----------|---------|-----|
-| User clicks X | Shows A | Shows B |
-| [etc] | | |
-
-### Acceptance Criteria
-- [ ] Given [existing context], when [action], then [new result]
-- [ ] Existing [functionality] continues to work
-- [ ] [Performance requirement]
-
-### Backward Compatibility
-- [ ] Existing API consumers not affected
-- [ ] Existing UI flows still work
-- [ ] Data migration handles existing records
-
-### Feature Flag
-**Flag Name:** `FEATURE_[NAME]`
-**Default:** Disabled
-**Rollout Plan:** [Percentage rollout strategy]
-```
-
-#### Change Request Template
-
-```markdown
-## Change Request: [Title]
-
-### Request Information
-- **Requester:** [Name]
-- **Date:** [Date]
-- **Priority:** [Critical/High/Medium/Low]
-- **Target Release:** [Version/Date]
-
-### Current State
-[Description of how the system currently works]
-
-### Requested Change
-[Description of the desired change]
-
-### Business Justification
-[Why this change is needed]
-
-### Technical Analysis
-
-#### Feasibility
-- [ ] Technically possible: [Yes/No/With modifications]
-- [ ] Estimated effort: [Size]
-- [ ] Dependencies: [List]
-
-#### Impact Assessment
-- **Code changes:** [Summary]
-- **Database changes:** [Summary]
-- **API changes:** [Summary]
-- **UI changes:** [Summary]
-
-#### Risks
-| Risk | Mitigation |
-|------|------------|
-| [Risk 1] | [Plan] |
-
-### Implementation Recommendation
-[Accept/Reject/Accept with modifications]
-
-[Reasoning]
-```
-
-### Step 5: Testing Strategy for Existing Projects
-
-#### Regression Testing Framework
+#### Regression Testing Strategy
 
 ```markdown
 ## Regression Testing Plan
 
-### Critical Paths to Test
-These user flows MUST work after any change:
+### Critical Paths to Verify
+| Path | Test Type | Automated | Manual Check |
+|------|-----------|-----------|--------------|
+| Login → Dashboard | E2E | Yes | Visual check |
+| Create task | E2E | Yes | Form behavior |
+| Team settings | E2E | No | Full walkthrough |
 
-1. **User Authentication**
-   - [ ] Login with email/password
-   - [ ] Login with OAuth (Google, GitHub)
-   - [ ] Password reset
-   - [ ] Session management
-
-2. **Core Feature: [Name]**
-   - [ ] [Critical step 1]
-   - [ ] [Critical step 2]
-   - [ ] [etc]
-
-3. **Data Operations**
-   - [ ] Create [entity]
-   - [ ] Read [entity]
-   - [ ] Update [entity]
-   - [ ] Delete [entity]
-
-### Automated Regression Suite
-
-```javascript
-// regression.test.ts
-describe('Critical Path Regression', () => {
-  describe('Authentication', () => {
-    it('should allow login with valid credentials', async () => {
-      // Test implementation
-    });
-
-    it('should reject invalid credentials', async () => {
-      // Test implementation
-    });
-  });
-
-  describe('Core Feature', () => {
-    it('should [critical behavior]', async () => {
-      // Test implementation
-    });
-  });
-});
+### Database Migration Testing
+```
+1. Backup production database
+2. Restore to staging
+3. Run migration forward
+4. Run full test suite
+5. Run migration backward
+6. Verify data integrity
 ```
 
-### Manual Testing Checklist
-Before each release, manually verify:
-
-```
-□ Login/logout flow
-□ Main dashboard loads
-□ [Critical feature 1] works
-□ [Critical feature 2] works
-□ Mobile responsive
-□ Error states display correctly
-□ Loading states appear
-□ No console errors
+### Performance Baseline
+| Metric | Current | After Feature | Acceptable |
+|--------|---------|---------------|------------|
+| Page load (Dashboard) | 1.2s | [Measure] | < 2s |
+| API response (/tasks) | 85ms | [Measure] | < 200ms |
+| Memory usage | 65MB | [Measure] | < 100MB |
 ```
 
-### Smoke Test Script
-Quick verification after deployment:
-
-```bash
-#!/bin/bash
-# smoke-test.sh
-
-BASE_URL="${1:-https://staging.example.com}"
-
-echo "Running smoke tests against $BASE_URL"
-
-# Health check
-curl -f "$BASE_URL/health" || exit 1
-
-# Auth endpoint
-curl -f "$BASE_URL/api/auth/status" || exit 1
-
-# Main page loads
-curl -f "$BASE_URL" | grep -q "<title>" || exit 1
-
-echo "Smoke tests passed!"
-```
-```
-
-#### Test Coverage for Modified Code
+### Step 4: Safe Deployment for Existing Projects
 
 ```markdown
-## Test Requirements for Changes
-
-### Rule: Modified Code Must Have Tests
-
-When modifying existing code:
-
-1. **If tests exist:** Update tests to cover new behavior
-2. **If no tests:** Add tests for both existing AND new behavior
-3. **Minimum coverage for changed files:** 80%
-
-### Test Categories Required
-
-| Change Type | Unit Tests | Integration Tests | E2E Tests |
-|-------------|------------|-------------------|-----------|
-| New function | Required | If API-related | No |
-| Modified function | Required | If behavior changed | If user-facing |
-| New component | Required | No | If critical path |
-| Modified component | Required | No | If critical path |
-| API endpoint | Required | Required | If critical path |
-| Database schema | Required | Required | No |
-
-### Regression Test Requirement
-Any change to these areas requires full regression suite:
-
-- Authentication/Authorization
-- Payment processing
-- Data export/import
-- Admin functions
-- Third-party integrations
-```
-
-### Step 6: Safe Deployment Strategies
-
-#### Feature Flags
-
-```typescript
-// Feature flag implementation
-interface FeatureFlags {
-  NEW_DASHBOARD: boolean;
-  ENHANCED_SEARCH: boolean;
-  BETA_ANALYTICS: boolean;
-}
-
-const defaultFlags: FeatureFlags = {
-  NEW_DASHBOARD: false,
-  ENHANCED_SEARCH: false,
-  BETA_ANALYTICS: false,
-};
-
-// Usage in code
-export const Dashboard: React.FC = () => {
-  const flags = useFeatureFlags();
-
-  if (flags.NEW_DASHBOARD) {
-    return <NewDashboard />;
-  }
-
-  return <LegacyDashboard />;
-};
-```
-
-#### Canary Deployment
-
-```markdown
-## Canary Release Plan
-
-### Phase 1: Internal (Day 1)
-- Deploy to internal/staging
-- All internal users test
-- Monitor error rates
-
-### Phase 2: Canary 5% (Day 2-3)
-- Enable feature flag for 5% of users
-- Monitor:
-  - Error rate < 0.1%
-  - Response time < baseline + 10%
-  - No spike in support tickets
-- Rollback criteria: Any of above exceeded
-
-### Phase 3: Canary 25% (Day 4-5)
-- Increase to 25% of users
-- Same monitoring criteria
-- Allow 48 hours for issues to surface
-
-### Phase 4: General Availability (Day 6+)
-- Enable for 100% of users
-- Keep feature flag active for 1 week
-- Remove flag after confirmed stable
-```
-
-#### Rollback Procedures
-
-```markdown
-## Rollback Procedures
-
-### Immediate Rollback (< 5 minutes)
-
-**For feature-flagged changes:**
-```bash
-# Disable feature flag
-./scripts/toggle-feature.sh FEATURE_NAME off
-
-# Verify
-curl https://api.example.com/features | jq '.FEATURE_NAME'
-```
-
-**For deployment rollback:**
-```bash
-# Kubernetes
-kubectl rollout undo deployment/app-name
-
-# Docker
-docker-compose up -d --scale app=0
-docker-compose up -d previous-version
-
-# Serverless (AWS Lambda)
-aws lambda update-function-configuration \
-  --function-name my-function \
-  --environment "Variables={VERSION=previous}"
-```
-
-### Database Rollback
-
-**If migration was applied:**
-```bash
-# Prisma
-npx prisma migrate resolve --rolled-back "migration_name"
-
-# Rails
-rails db:rollback STEP=1
-
-# Manual SQL
-psql -f rollback/migration_001_down.sql
-```
-
-### Communication Template
-```
-Subject: [INCIDENT] Feature X Rolled Back
-
-Status: Resolved
-Duration: [Time]
-Impact: [Description]
-Root Cause: [Brief]
-Resolution: Feature disabled, investigating
-Next Update: [Time]
-```
-```
-
-### Step 7: Managing Technical Debt During Feature Work
-
-#### Technical Debt Decision Framework
-
-```markdown
-## Technical Debt vs. Feature Balance
-
-### Decision Matrix
-
-| Situation | Recommendation |
-|-----------|----------------|
-| Tech debt blocks feature | Fix debt first |
-| Tech debt in same file | Fix if < 20% extra time |
-| Tech debt nearby | Document, create ticket |
-| Tech debt elsewhere | Ignore for now |
-
-### "Boy Scout Rule" Guidelines
-Leave code better than you found it, BUT:
-
-✅ DO:
-- Fix obvious bugs you encounter
-- Improve names if you're already changing a function
-- Add types to code you're modifying
-- Update outdated comments in your changes
-
-❌ DON'T:
-- Refactor unrelated code
-- Upgrade dependencies not related to your feature
-- Change coding patterns in files you're not modifying
-- "While I'm here" changes that expand scope
-
-### Technical Debt Log
-When you encounter debt but shouldn't fix it now:
-
-| Location | Debt Type | Severity | Ticket |
-|----------|-----------|----------|--------|
-| /src/auth/login.ts | No error handling | High | TECH-123 |
-| /src/utils/date.ts | Moment.js (deprecated) | Medium | TECH-124 |
-
-```
-
-### Step 8: AI Prompting for Existing Projects
-
-#### Context-Rich Prompts for Modifications
-
-```markdown
-## Effective AI Prompts for Existing Code
-
-### Pattern 1: Adding to Existing File
-
-"I need to add a new function to this existing file.
-Here's the file:
-[paste file content]
-
-IMPORTANT: Match the existing patterns:
-- Use the same error handling approach
-- Follow the same naming conventions
-- Use the same import style
-
-New function requirements:
-- Name: calculateDiscount
-- Input: price (number), userType (string)
-- Output: discounted price (number)
-- Logic: Premium users get 20%, regular get 10%"
-
-### Pattern 2: Modifying Existing Function
-
-"I need to modify this existing function:
-[paste function]
-
-Current behavior: [describe]
-Required change: [describe]
-
-Constraints:
-- MUST remain backward compatible
-- MUST not break these callers: [list]
-- MUST maintain existing tests
-- SHOULD add support for [new feature]
-
-Show me the modified function and explain what changed."
-
-### Pattern 3: Feature Addition with Context
-
-"Project context:
-- Framework: React 18 with TypeScript
-- State: Zustand
-- API: REST with fetch wrapper
-- UI: Tailwind CSS
-
-Existing patterns (MUST follow):
-[paste relevant code examples]
-
-Feature to add:
-[describe feature]
-
-Requirements:
-- Follow existing patterns exactly
-- Match current error handling
-- Use existing UI components where possible
-- Add necessary types
-
-Generate the implementation."
-
-### Pattern 4: Bug Fix with Preservation
-
-"Bug report:
-[describe bug]
-
-Affected code:
-[paste code]
-
-Related code that MUST NOT break:
-[paste related code]
-
-Tests that must continue passing:
-[paste test descriptions or code]
-
-Fix the bug while:
-1. Making minimal changes
-2. Not affecting unrelated functionality
-3. Maintaining backward compatibility"
-```
-
-#### Anti-Patterns to Avoid
-
-```markdown
-## AI Prompting Anti-Patterns for Existing Code
-
-❌ DON'T: "Improve this code"
-✅ DO: "Add error handling following our existing pattern: [example]"
-
-❌ DON'T: "Make this better"
-✅ DO: "Modify this to also handle the case where user is null"
-
-❌ DON'T: "Add a feature to do X"
-✅ DO: "Add function X that follows the same pattern as function Y in the same file"
-
-❌ DON'T: Paste code without context
-✅ DO: Explain what the code does, what patterns it follows, what constraints exist
-
-❌ DON'T: Ask for complete rewrites
-✅ DO: Ask for specific, targeted changes
-```
-
-### Step 9: Documentation Updates
-
-#### Keeping Documentation in Sync
-
-```markdown
-## Documentation Update Checklist
-
-When adding features to existing projects:
-
-### Code Documentation
-- [ ] Update inline comments if logic changed
-- [ ] Update JSDoc/docstrings for modified functions
-- [ ] Update type definitions
-- [ ] Update README if setup process changed
-
-### API Documentation
-- [ ] Add new endpoints to API docs
-- [ ] Update modified endpoint documentation
-- [ ] Update request/response examples
-- [ ] Update error code documentation
-
-### User Documentation
-- [ ] Update user guide if UI changed
-- [ ] Add documentation for new features
-- [ ] Update screenshots if applicable
-- [ ] Update FAQ if common issues expected
-
-### AI Context Updates
-- [ ] Update AI-CONTEXT.md with new patterns
-- [ ] Add new components to examples
-- [ ] Update architecture diagram if changed
-- [ ] Document new conventions
-```
-
-#### Change Log Maintenance
-
-```markdown
-## CHANGELOG.md Update
-
-### Format
-```
-## [Version] - YYYY-MM-DD
-
-### Added
-- New feature description (#PR-number)
-
-### Changed
-- Modified behavior description (#PR-number)
-
-### Fixed
-- Bug fix description (#PR-number)
-
-### Deprecated
-- Feature being phased out
-
-### Removed
-- Removed feature
-
-### Security
-- Security fix description
-```
-
-### Example Entry
-```
-## [2.1.0] - 2024-01-15
-
-### Added
-- User dashboard analytics (#142)
-- Export to CSV functionality (#145)
-
-### Changed
-- Improved search performance by 40% (#143)
-- Updated user profile layout (#144)
-
-### Fixed
-- Fixed date picker timezone issue (#141)
-```
-```
-
-### Step 10: Existing Project Planning Checklist
-
-```markdown
-## Checklist: Adding Features to Existing Projects
-
-### Before Starting
-□ Codebase assessment completed
-□ AI context document created/updated
-□ Existing patterns documented
-□ Impact analysis performed
-□ Feature requirements written (with backward compatibility)
-
-### Planning
-□ Incremental implementation plan created
-□ Feature flags strategy defined
-□ Rollback procedures documented
-□ Testing requirements identified
-□ Team notified of changes
-
-### Development
-□ Following existing patterns
-□ Tests written for new code
-□ Regression tests passing
-□ Code reviewed for pattern consistency
-□ Documentation updated
+## Deployment Checklist for Existing Projects
+
+### Pre-Deployment
+□ All tests passing (existing + new)
+□ No new linting warnings
+□ Database migration tested on staging
+□ Feature flag configured (if applicable)
+□ Rollback plan documented
+□ Team notified of deployment
+□ Monitoring alerts configured
 
 ### Deployment
-□ Feature flag enabled for testing
-□ Staging deployment successful
-□ Smoke tests passing
-□ Canary deployment plan ready
-□ Rollback tested
+□ Deploy to staging first
+□ Run full regression suite
+□ Manual QA on staging
+□ Deploy to production (off-peak hours)
+□ Enable feature flag for internal users
+□ Monitor error rates for 30 minutes
+□ Gradually roll out to all users
 
 ### Post-Deployment
 □ Monitoring dashboards checked
@@ -4416,46 +2628,42 @@ Focus on the design and approach.
 ## Implementation Task Breakdown
 
 ### Feature: [Name]
-### Total Tasks: [Count]
-### Dependencies: [List]
 
-### Task 1: [Database/Schema Changes]
-**Type:** Backend - Data Layer
-**Files to create/modify:**
-- `prisma/migrations/xxx_add_feature.sql`
-- `src/types/feature.ts`
+### Task 1: Database Changes
+**Scope:** Create migration for new tables/columns
+**Files:**
+- `prisma/schema.prisma`
+- `prisma/migrations/[timestamp]/`
 **Depends on:** Nothing
-**AI Prompt Strategy:** Schema generation with constraints
+**AI Prompt Strategy:** Schema design with constraints
 
-### Task 2: [API Endpoint]
-**Type:** Backend - API Layer
-**Files to create/modify:**
-- `src/api/routes/feature.ts`
-- `src/api/middleware/featureValidation.ts`
+### Task 2: Backend Service
+**Scope:** Business logic for the feature
+**Files:**
 - `src/services/featureService.ts`
+- `src/types/feature.ts`
 **Depends on:** Task 1
-**AI Prompt Strategy:** Follow existing API patterns
+**AI Prompt Strategy:** Service with existing patterns
 
-### Task 3: [Frontend Component]
-**Type:** Frontend - UI
-**Files to create/modify:**
-- `src/components/Feature/FeatureForm.tsx`
-- `src/components/Feature/FeatureList.tsx`
-- `src/hooks/useFeature.ts`
+### Task 3: API Endpoint
+**Scope:** REST endpoint with validation
+**Files:**
+- `src/routes/feature.ts`
+- `src/controllers/featureController.ts`
 **Depends on:** Task 2
-**AI Prompt Strategy:** Component with existing design system
+**AI Prompt Strategy:** Route + controller following existing patterns
 
-### Task 4: [Integration and Wiring]
-**Type:** Full Stack - Integration
-**Files to modify:**
-- `src/pages/Dashboard.tsx` (add feature entry point)
-- `src/navigation/routes.ts` (add route)
+### Task 4: Frontend Component
+**Scope:** UI component with state management
+**Files:**
+- `src/components/features/FeatureName.tsx`
+- `src/hooks/useFeature.ts`
 **Depends on:** Task 3
-**AI Prompt Strategy:** Minimal changes to existing files
+**AI Prompt Strategy:** Component with design system
 
-### Task 5: [Tests]
-**Type:** Testing
-**Files to create:**
+### Task 5: Tests
+**Scope:** Unit + integration tests
+**Files:**
 - `src/__tests__/feature.test.ts`
 - `src/__tests__/featureApi.test.ts`
 - `src/__tests__/FeatureForm.test.tsx`
@@ -4653,104 +2861,43 @@ Fix the bug with:
 - [ ] No SQL injection vulnerabilities
 - [ ] No XSS vulnerabilities
 - [ ] Input validation present
-- [ ] No sensitive data exposed
 - [ ] Authentication/authorization checked
+- [ ] No sensitive data exposed
 
 ### Performance
-- [ ] No obvious N+1 queries
 - [ ] No unnecessary re-renders (React)
-- [ ] No memory leaks
-- [ ] Appropriate data fetching strategy
-
-### Compatibility
-- [ ] Doesn't break existing functionality
-- [ ] API changes are backward compatible
-- [ ] Database changes are safe to migrate
+- [ ] No N+1 query issues
+- [ ] Appropriate use of indexing
+- [ ] No memory leaks (event listeners, subscriptions)
 ```
 
 ---
 
 ### Step 4: Test and Verify
 
-#### 4.1 Testing Flow
-
-```
-┌──────────────────────────────────────────────────────────────────┐
-│                    Testing Pyramid for AI Code                    │
-│                                                                   │
-│                         ╱╲                                        │
-│                        ╱  ╲     E2E Tests                         │
-│                       ╱ 10%╲    Critical paths only               │
-│                      ╱──────╲                                     │
-│                     ╱        ╲                                    │
-│                    ╱   30%    ╲  Integration Tests                │
-│                   ╱            ╲ API + Component integration      │
-│                  ╱──────────────╲                                 │
-│                 ╱                ╲                                │
-│                ╱      60%        ╲ Unit Tests                    │
-│               ╱                   ╲ Functions, hooks, utils      │
-│              ╱─────────────────────╲                             │
-│                                                                   │
-│  PLUS: Manual verification for ALL AI-generated code             │
-└──────────────────────────────────────────────────────────────────┘
-```
-
-#### 4.2 AI-Assisted Test Generation
-
-```
-TASK: Generate tests for the following code
-
-CODE TO TEST:
-[Paste the implementation]
-
-EXISTING TEST PATTERNS:
-[Paste an example test from the project]
-
-REQUIREMENTS:
-- Test framework: [Vitest/Jest/etc.]
-- Assertion style: [expect/assert/etc.]
-- Mock approach: [vi.mock/jest.mock/etc.]
-
-GENERATE TESTS FOR:
-1. Happy path - normal inputs produce expected outputs
-2. Edge cases - empty inputs, null, undefined, boundary values
-3. Error cases - invalid inputs, API failures, timeouts
-4. Integration - interaction with existing components/services
-
-IMPORTANT:
-- Follow existing test file naming: [pattern]
-- Follow existing test structure: [describe/it pattern]
-- Use existing test helpers: [list any]
-```
-
-#### 4.3 Verification Protocol
+#### 4.1 Testing Strategy per Task
 
 ```markdown
-## Verification Protocol
+## Test Plan: [Feature Name]
 
-### Automated Checks
-- [ ] All new tests pass
-- [ ] All existing tests pass (regression)
-- [ ] Linter passes with no new warnings
-- [ ] Type checking passes
-- [ ] Build completes successfully
+### Unit Tests
+| Component | Test Cases | Priority |
+|-----------|------------|----------|
+| [Service function] | Happy path, validation errors, edge cases | High |
+| [UI Component] | Renders correctly, interaction events | Medium |
+| [Utility] | All input variations | High |
 
-### Manual Checks
-- [ ] Feature works as specified
-- [ ] UI looks correct across screen sizes
-- [ ] Loading states display properly
-- [ ] Error states display properly
-- [ ] Empty states display properly
-- [ ] Keyboard navigation works
-- [ ] Screen reader compatible (if applicable)
+### Integration Tests
+| Flow | Test Cases | Priority |
+|------|------------|----------|
+| [API endpoint] | Auth, success, error responses | High |
+| [Component tree] | Parent-child interaction | Medium |
 
-### Edge Case Verification
-- [ ] Works with no data
-- [ ] Works with maximum data
-- [ ] Works with special characters
-- [ ] Works with slow network (throttled)
-- [ ] Works when backend is unavailable
-- [ ] Concurrent usage doesn't cause issues
+### Manual Testing
+| Scenario | Steps | Expected Result |
+|----------|-------|-----------------|
+| [Scenario 1] | [Step by step] | [Expected] |
+| [Scenario 2] | [Step by step] | [Expected] |
 ```
 
 ---
@@ -4759,202 +2906,119 @@ IMPORTANT:
 
 #### 5.1 Self-Review with AI
 
-Before requesting peer review, do a self-review assisted by AI.
-
 ```
-TASK: Review this code change for a pull request
+Review this code I'm about to submit as a PR.
 
 CONTEXT:
-Feature: [Name]
-Files changed: [List]
+[What the feature does]
 
-CHANGES:
-[Paste diff or changed code]
+CODE CHANGES:
+[Paste the diff or changed files]
+
+EXISTING PATTERNS:
+[Paste project conventions]
 
 Review for:
 1. Bugs or logic errors
-2. Security vulnerabilities
-3. Performance issues
-4. Missing edge cases
-5. Deviation from project patterns
-6. Missing tests
-7. Documentation needs
-
-Be critical. I want to catch issues before peer review.
+2. Security issues
+3. Performance concerns
+4. Pattern violations
+5. Missing error handling
+6. Missing edge cases
+7. Test coverage gaps
 ```
 
-#### 5.2 Peer Review Preparation
+#### 5.2 PR Template
 
 ```markdown
-## Pull Request Template
+## Description
+[What this PR does]
 
-### Summary
-[1-2 sentences about what this PR does]
+## Type of Change
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Enhancement
+- [ ] Refactoring
+- [ ] Documentation
 
-### Changes
-- [Change 1]: [Why]
-- [Change 2]: [Why]
+## Changes Made
+- [Change 1]
+- [Change 2]
 
-### How to Test
-1. [Step 1]
-2. [Step 2]
-3. [Expected result]
+## Testing
+- [ ] Unit tests added/updated
+- [ ] Integration tests added/updated
+- [ ] Manual testing completed
 
-### Screenshots/Recordings
-[If UI changes]
+## Screenshots (if UI changes)
+[Before/After screenshots]
 
-### AI Usage Notes
-- **AI-generated code:** [List files/sections]
-- **Human-modified:** [List files/sections]
-- **Fully human-written:** [List files/sections]
-
-### Checklist
-- [ ] Tests pass locally
+## Checklist
 - [ ] Code follows project conventions
-- [ ] Self-reviewed with AI assistance
-- [ ] Documentation updated
-- [ ] No console.log or debug code
-- [ ] Feature flag added (if applicable)
+- [ ] Self-review completed
+- [ ] AI-generated code reviewed line-by-line
+- [ ] No console.logs or debug code
+- [ ] Types properly defined (no `any`)
+- [ ] Error handling complete
 ```
 
 ---
 
 ### Step 6: Stage and QA
 
-#### 6.1 Staging Deployment
-
 ```markdown
-## Staging Checklist
+## Staging Verification Checklist
 
-### Pre-Staging
-- [ ] All tests passing on CI
-- [ ] PR approved by reviewer(s)
-- [ ] Merged to staging branch
-- [ ] Database migrations ready
+### Functionality
+- [ ] Feature works as specified
+- [ ] Edge cases handled
+- [ ] Error states display correctly
+- [ ] Loading states work
 
-### Staging Deployment
-- [ ] Deploy to staging environment
-- [ ] Run database migrations
-- [ ] Verify deployment health check
-- [ ] Run smoke tests
+### Compatibility
+- [ ] Chrome: Works
+- [ ] Firefox: Works
+- [ ] Safari: Works
+- [ ] Mobile: Works
 
-### QA Testing
-- [ ] Feature tested against acceptance criteria
-- [ ] Cross-browser testing (Chrome, Firefox, Safari)
-- [ ] Mobile responsive testing
-- [ ] Performance testing (Lighthouse, Core Web Vitals)
-- [ ] Accessibility testing (axe, keyboard nav)
-- [ ] Security testing (OWASP checks)
-
-### QA Sign-off
-- [ ] QA approved
-- [ ] Product owner approved
-- [ ] Ready for production
-```
-
-#### 6.2 QA Prompt for AI
-
-```
-Help me create a comprehensive QA test plan for:
-
-FEATURE: [Name]
-REQUIREMENTS: [Paste acceptance criteria]
-
-Generate:
-1. Functional test cases (happy path)
-2. Negative test cases (invalid input, errors)
-3. Boundary test cases (limits, extremes)
-4. Compatibility test cases (browsers, devices)
-5. Usability test cases (user experience)
-
-Format each test case as:
-- ID: TC-[number]
-- Title: [Short description]
-- Steps: [1, 2, 3...]
-- Expected Result: [What should happen]
-- Priority: [High/Medium/Low]
+### Regression
+- [ ] Existing features still work
+- [ ] No console errors
+- [ ] No visual regressions
+- [ ] Performance acceptable
 ```
 
 ---
 
 ### Step 7: Deploy and Monitor
 
-#### 7.1 Deployment Workflow
-
-```
-For New Features:
-┌──────────────────────────────────────────────────────────────────┐
-│                                                                   │
-│  Merge PR ──▶ CI/CD ──▶ Deploy ──▶ Enable  ──▶ Monitor ──▶ Done │
-│                         Staging    Feature       24-48h           │
-│                           │        Flag            │              │
-│                           ▼          │             ▼              │
-│                        Smoke       Canary      All Clear?         │
-│                        Tests       5% ▶ 25%     │    │            │
-│                                    ▶ 100%      Yes   No           │
-│                                                  │    │            │
-│                                                  ▼    ▼            │
-│                                               Remove  Rollback    │
-│                                               Flag                │
-└──────────────────────────────────────────────────────────────────┘
-
-For Bug Fixes (Hotfix):
-┌──────────────────────────────────────────────────────────────────┐
-│                                                                   │
-│  Merge PR ──▶ CI/CD ──▶ Deploy ──▶ Verify ──▶ Monitor ──▶ Done  │
-│                         Prod       Fix          1-2h              │
-│                                                                   │
-└──────────────────────────────────────────────────────────────────┘
-
-For Enhancements:
-┌──────────────────────────────────────────────────────────────────┐
-│                                                                   │
-│  Merge PR ──▶ CI/CD ──▶ Staging ──▶ QA ──▶ Prod ──▶ Monitor     │
-│                                     Sign    Deploy   24h         │
-│                                     Off                          │
-└──────────────────────────────────────────────────────────────────┘
-```
-
-#### 7.2 Post-Deployment Monitoring
-
 ```markdown
-## Monitoring Checklist (First 24 Hours)
+## Deployment Checklist
 
-### Immediate (First 30 minutes)
-- [ ] Application health check passing
-- [ ] No 5xx errors in logs
-- [ ] Response times normal
-- [ ] No spike in error tracking (Sentry, etc.)
+### Pre-Deploy
+- [ ] Staging QA approved
+- [ ] Database migrations ready
+- [ ] Feature flags configured
+- [ ] Rollback plan documented
+- [ ] Team notified
 
-### First 2 Hours
-- [ ] User-facing features working
-- [ ] Background jobs running
-- [ ] Database performance normal
-- [ ] Memory usage stable
-- [ ] CPU usage stable
+### Deploy
+- [ ] Deploy during low-traffic window
+- [ ] Monitor error rates for 30 minutes
+- [ ] Check key metrics dashboards
+- [ ] Verify feature flag behavior
 
-### First 24 Hours
-- [ ] Error rate remains below baseline
-- [ ] No user-reported issues
-- [ ] Analytics tracking correctly
-- [ ] Performance metrics within targets
-- [ ] No unexpected resource scaling
-
-### Alerts to Set Up
-| Metric | Threshold | Action |
-|--------|-----------|--------|
-| Error rate | > 1% | Page on-call |
-| Response time p95 | > 500ms | Alert team |
-| CPU usage | > 80% | Alert team |
-| Memory usage | > 85% | Alert team |
-| Failed health checks | > 3 consecutive | Auto-rollback |
+### Post-Deploy
+- [ ] All monitoring green
+- [ ] Sample user flows verified
+- [ ] Stakeholders notified
 ```
 
 ---
 
 ### Step 8: Learn and Iterate
 
-#### 8.1 Retrospective Template
+#### 8.1 Feature Retrospective
 
 ```markdown
 ## Feature Retrospective
@@ -4999,185 +3063,72 @@ For Enhancements:
 
 #### 8.2 Prompt Library Maintenance
 
-After each feature, capture effective prompts.
-
 ```markdown
-## Prompt Library Entry
+## Prompt Library Update
 
-### Prompt Name: [Descriptive name]
-### Category: [API/Frontend/Database/Testing/etc.]
-### Date Added: [Date]
-### Used For: [Feature name]
-### Effectiveness: [High/Medium/Low]
+### New Prompts to Add
+| Prompt | Category | Success Rate | Notes |
+|--------|----------|-------------|-------|
+| [Prompt summary] | [Backend/Frontend/Testing] | [High/Medium] | [When to use] |
 
-### The Prompt
-```
-[Complete prompt text]
-```
+### Prompts to Retire
+| Prompt | Reason | Replacement |
+|--------|--------|-------------|
+| [Prompt summary] | [Why remove] | [Better alternative] |
 
-### Context Required
-- [What context must be provided]
-
-### Example Output
-[What good output looks like]
-
-### Tips
-- [Tip 1]
-- [Tip 2]
-
-### Variations
-- For [scenario]: [Variation]
-- For [scenario]: [Variation]
+### Pattern Updates
+| Pattern | Change | Reason |
+|---------|--------|--------|
+| [Pattern name] | [What changed] | [Why] |
 ```
 
 ---
 
-### Complete Workflow Example: Adding Search Feature
+### Complete Workflow Example
 
-Here's the entire workflow applied to adding a search feature to an existing e-commerce app.
+Apply steps 1-8 above to your feature. A typical flow looks like:
 
-```markdown
-## Step 1: Scope and Define
-
-Feature: Product Search with Filters
-Type: New Feature (Enhancement to existing product listing)
-
-Requirements:
-- Full-text search across product name and description
-- Filter by: category, price range, rating, availability
-- Sort by: relevance, price (asc/desc), newest, rating
-- Search suggestions as user types
-- Must work with existing product listing page
-
-## Step 2: Plan and Design
-
-### Task Breakdown:
-1. Database: Add search indexes, create search view
-2. API: New /api/products/search endpoint
-3. Service: Search service with filter/sort logic
-4. Frontend: SearchBar, FilterPanel, SearchResults components
-5. Integration: Wire into existing product listing page
-6. Tests: Unit + integration + E2E for search flow
-
-### Impact: Modifies ProductListing page, adds 6 new files, 1 migration
-
-## Step 3: Build with AI
-
-### Task 1 - Database (prompt AI with existing schema)
-"Add full-text search index to products table..."
-→ Review migration, test up/down
-
-### Task 2 - API (prompt AI with existing API pattern)
-"Create search endpoint following this existing pattern..."
-→ Review endpoint, test with curl
-
-### Task 3 - Frontend (prompt AI with existing component)
-"Create SearchBar component following this existing pattern..."
-→ Review component, test in browser
-
-### Task 4 - Integration
-"Add SearchBar to existing ProductListing page..."
-→ Review changes, verify existing page still works
-
-### Task 5 - Tests
-"Generate tests following this existing test pattern..."
-→ Review tests, verify coverage
-
-## Step 4: Test and Verify
-- All tests pass (42 new, 186 existing unchanged)
-- Manual testing on Chrome, Firefox, Safari, mobile
-- Search returns relevant results
-- Filters work correctly
-- Performance: search < 200ms
-
-## Step 5: Code Review
-- Self-review caught missing debounce on search input
-- Peer review caught missing pagination on results
-- Both fixed and re-tested
-
-## Step 6: Stage and QA
-- Deployed to staging
-- QA tested 28 test cases, all passed
-- Product owner approved
-
-## Step 7: Deploy and Monitor
-- Feature flag: PRODUCT_SEARCH enabled for 5%
-- 24 hours: no errors, response times normal
-- Increased to 25%, then 100%
-- Flag removed after 1 week
-
-## Step 8: Learn and Iterate
-- AI was most effective for: boilerplate API code, test generation
-- AI was least effective for: search relevance tuning (needed manual work)
-- Saved prompt templates for search-related features
-- Updated AI-CONTEXT.md with new search patterns
-```
+1. **Scope:** Write feature brief with requirements and constraints
+2. **Plan:** Break into tasks, assess impact, design with AI assistance
+3. **Build:** Implement each task using the AI development loop (prompt → review → integrate → test → commit)
+4. **Test:** Run automated tests, do manual verification, check edge cases
+5. **Review:** Self-review with AI, then peer review with PR template
+6. **Stage:** Deploy to staging, run QA testing, get sign-off
+7. **Deploy:** Use feature flags for gradual rollout, monitor metrics
+8. **Learn:** Run retrospective, capture effective prompts, update docs
 
 ---
 
 ### Quick Reference: AI Workflow Commands
 
-Common AI prompting sequences for development workflow:
-
-```markdown
-### Start of Day
-"Here's my project context [AI-CONTEXT.md].
-Today I'm working on [feature/task].
-Here are the relevant files: [list].
-Let's start with [first subtask]."
-
-### Switching Tasks
-"New task context: I'm now working on [different feature].
-Relevant files: [list].
-Existing pattern to follow: [paste example].
-Task: [description]."
-
-### Continuing Work
-"Continuing from where we left off on [feature].
-Last completed: [what was done].
-Next step: [what needs to happen].
-Here's the current state of the code: [paste]."
-
-### End of Session
-"Let's wrap up the current task.
-Summarize what we've done:
-1. Changes made
-2. Files modified
-3. Tests added
-4. What's left to do
-Generate a status update I can share with my team."
-
-### Getting Unstuck
-"I'm stuck on [problem].
-What I've tried: [list attempts].
-Current code: [paste].
-Error/issue: [describe].
-Constraints: [what I can't change].
-Suggest 3 different approaches to fix this."
-```
+When working with AI on development tasks, structure your sessions:
+- **Start of session:** Provide project context (AI-CONTEXT.md), state today's task, list relevant files
+- **Switching tasks:** Reset context with new task description and relevant patterns
+- **Getting unstuck:** Describe the problem, what you've tried, constraints, and ask for multiple approaches
+- **End of session:** Ask AI to summarize changes made, files modified, and what's left to do
 
 ---
 
 ## Common Planning Mistakes
 
-### Mistake 1: Skipping Requirements
-**Problem:** Jumping into coding without clear requirements.
-**Solution:** Document what, who, and acceptance criteria for every feature.
+### Mistake 1: Not Enough Detail in Requirements
+**Problem:** "Build a login page" gives AI too little to work with.
+**Solution:** Include all fields, validation rules, error messages, edge cases.
 
-### Mistake 2: Vague Specifications
-**Problem:** "The system should be fast" - not measurable.
-**Solution:** Specific numbers: "API responses under 200ms (p95)."
+### Mistake 2: No Existing Code Context
+**Problem:** AI generates code that doesn't match your project style.
+**Solution:** Always include examples of existing patterns in your prompts.
 
-### Mistake 3: Ignoring AI Context
-**Problem:** Not providing AI with project-specific information.
-**Solution:** Create and maintain AI-CONTEXT.md with all patterns.
+### Mistake 3: Skipping Non-Functional Requirements
+**Problem:** App works but is slow, inaccessible, or insecure.
+**Solution:** Define performance, security, and accessibility requirements upfront.
 
-### Mistake 4: No Iteration Planning
-**Problem:** Planning everything at once, never updating.
-**Solution:** Plan in phases, update weekly.
+### Mistake 4: Planning Everything at Once
+**Problem:** Analysis paralysis, outdated plans.
+**Solution:** Plan in detail for the next 2-4 weeks. Outline the rest.
 
-### Mistake 5: Missing Technical Decisions
-**Problem:** Making tech decisions on the fly.
+### Mistake 5: No Architecture Decisions Recorded
+**Problem:** Team doesn't know why choices were made.
 **Solution:** Document decisions with ADRs before implementation.
 
 ### Mistake 6: Underestimating Testing

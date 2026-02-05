@@ -13,6 +13,12 @@ Copy-paste-ready templates extracted from the AI Coding Guides. Each file is sta
 
 ## Templates Index
 
+### Planning — Requirements & Feature Plans
+
+| File | Description | Source |
+|------|-------------|--------|
+| [`planning/requirements.md`](planning/requirements.md) | Requirements doc: feature brief, user stories, feature matrix, AI-ready spec, task breakdown | [Planning Guide — Phases 1-2 + Feature Planning](../docs/AI-DEVELOPMENT-PLANNING-GUIDE.md) |
+
 ### Config — Project Configuration
 
 | File | Description | Source |
